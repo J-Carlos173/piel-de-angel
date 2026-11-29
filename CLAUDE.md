@@ -78,6 +78,14 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
 
 ## Reglas de negocio que no se ven a simple vista
 
+- **Reservas solo por WhatsApp (desde 2026-11-29, decisión de Carlos):** la agenda web está oculta
+  y los precios de los servicios no se muestran; todos los botones de reserva abren WhatsApp.
+  Interruptores en `lib/reservas.ts` (`AGENDA_WEB_VISIBLE`, `PRECIOS_SERVICIOS_VISIBLES`): con
+  `true` vuelve todo como antes. Mientras estén en `false`, la respuesta "¿Cuánto cuesta y cómo
+  reservo?" que Tere edita en `/admin/servicios/paginas` no se muestra (queda guardada). La
+  comparación "¿Por qué lifting y no extensiones?" vive en `data/servicios-lp.ts` (`porQue`).
+  Los precios de la tienda de productos no cambian.
+
 - **Precios y envío se calculan siempre en el servidor** (`app/api/checkout/create/route.ts`,
   usando `getPublishedProducts()` + `precioFinal()` + `calcularEnvio()`). Lo que manda el
   navegador nunca se usa para cobrar — esto fue un agujero de seguridad real que se cerró.

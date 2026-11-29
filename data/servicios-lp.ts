@@ -19,6 +19,16 @@ export type ServicioLP = {
   faqCuanto?: string;
   /** Segunda foto, dentro del cuerpo de la página. */
   foto2?: string;
+  /** Comparación "¿por qué este y no la alternativa típica?" (solo en código, no se edita en el panel). */
+  porQue?: {
+    titulo: string;
+    intro: string;
+    /** Encabezados de las dos columnas: este servicio y la alternativa. */
+    este: string;
+    otro: string;
+    filas: { tema: string; este: string; otro: string }[];
+    nota: string;
+  };
 };
 
 export const SERVICIOS_LP: ServicioLP[] = [
@@ -61,6 +71,22 @@ export const SERVICIOS_LP: ServicioLP[] = [
       },
     ],
     waTexto: "Hola, quiero reservar un lifting de pestañas a domicilio.",
+    porQue: {
+      titulo: "¿Por qué lifting y no extensiones o pestañas postizas?",
+      intro:
+        "Las dos opciones abren la mirada, pero funcionan distinto: el lifting trabaja con tus propias pestañas, mientras que las extensiones y las postizas agregan pelo sintético pegado.",
+      este: "Lifting",
+      otro: "Extensiones o postizas",
+      filas: [
+        { tema: "Qué se usa", este: "Tus pestañas naturales, levantadas desde la raíz", otro: "Pelo sintético pegado a tus pestañas o una tira postiza" },
+        { tema: "Mantenimiento", este: "Ninguno: te levantas lista", otro: "Rellenos cada 2 a 3 semanas" },
+        { tema: "Cuánto dura", este: "Entre 6 y 8 semanas, hasta que la pestaña se renueva", otro: "Se van cayendo y hay que retocar" },
+        { tema: "Tu pestaña", este: "Sin pegamento ni peso extra; incluye tinte, botox y sérum", otro: "El pegamento y el peso pueden debilitarla" },
+        { tema: "Día a día", este: "Pasadas las primeras horas, te lavas la cara y te maquillas normal", otro: "Cuidado con aceites, desmaquillantes y frotarse los ojos" },
+        { tema: "Resultado", este: "Natural: tus pestañas, pero mejor", otro: "Más volumen, efecto más llamativo" },
+      ],
+      nota: "Si buscas un look muy dramático, las extensiones dan más volumen. Si quieres verte natural y olvidarte del mantenimiento, el lifting es para ti.",
+    },
   },
   {
     slug: "limpieza-facial-profunda",

@@ -1,6 +1,7 @@
 import { COMUNAS } from "@/data/servicios-lp";
 import { getZonasDomicilio } from "@/lib/servicios-lp-content";
 import { getHorarioAgenda, describirHorario } from "@/lib/horario-agenda";
+import { AGENDA_WEB_VISIBLE } from "@/lib/reservas";
 
 const SITE = "https://www.pieldeangel.cl";
 
@@ -39,7 +40,9 @@ export default async function FaqGeneral() {
     },
     {
       q: "¿Cómo reservo una hora?",
-      a: "Desde la sección Agenda del sitio (pieldeangel.cl/#agenda) o escribiendo por WhatsApp al +56 9 7703 1461.",
+      a: AGENDA_WEB_VISIBLE
+        ? "Desde la sección Agenda del sitio (pieldeangel.cl/#agenda) o escribiendo por WhatsApp al +56 9 7703 1461."
+        : "Escribiéndonos por WhatsApp al +56 9 7703 1461: te contamos el valor, lo que incluye cada tratamiento y coordinamos tu hora.",
     },
     {
       q: "¿Qué medios de pago aceptan?",

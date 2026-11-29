@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useReveal } from "@/hooks/useReveal";
 import { COMUNAS, slugParaServicio } from "@/data/servicios-lp";
+import { AGENDA_WEB_VISIBLE, PRECIOS_SERVICIOS_VISIBLES, waLink } from "@/lib/reservas";
 
 type Servicio = {
   id: string;
@@ -72,16 +73,27 @@ export default function Servicios() {
               <div className="servicio-content">
                 <h3>{s.title}</h3>
                 <p>{s.description}</p>
-                {(s.precio > 0 || s.duracion > 0) && (
+                {((PRECIOS_SERVICIOS_VISIBLES && s.precio > 0) || s.duracion > 0) && (
                   <p style={{ fontSize: "0.8rem", color: "var(--rosa-deep)", fontFamily: "Montserrat, sans-serif", marginBottom: "0.5rem", opacity: 0.85 }}>
-                    {s.precio > 0 && fmtPrecio(s.precio)}
-                    {s.precio > 0 && s.duracion > 0 && " · "}
+                    {PRECIOS_SERVICIOS_VISIBLES && s.precio > 0 && fmtPrecio(s.precio)}
+                    {PRECIOS_SERVICIOS_VISIBLES && s.precio > 0 && s.duracion > 0 && " · "}
                     {s.duracion > 0 && `${s.duracion} min`}
                   </p>
                 )}
-                <a href="#agenda" className="servicio-btn">
-                  Agendar <i className="fa-solid fa-calendar-check" />
-                </a>
+                {AGENDA_WEB_VISIBLE ? (
+                  <a href="#agenda" className="servicio-btn">
+                    Agendar <i className="fa-solid fa-calendar-check" />
+                  </a>
+                ) : (
+                  <a
+                    href={waLink(`Hola, quiero reservar ${s.title.toLowerCase()} a domicilio. Soy de (indica tu comuna).`)}
+                    className="servicio-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Consultar por WhatsApp <i className="fa-brands fa-whatsapp" />
+                  </a>
+                )}
                 {slugParaServicio(s.title) && (
                   <a href={`/${slugParaServicio(s.title)}`} className="servicio-btn" style={{ marginLeft: 20 }}>
                     Más info
@@ -93,9 +105,23 @@ export default function Servicios() {
         </div>
 
         <div className="reveal" style={{ textAlign: "center", marginTop: 48 }}>
-          <a href="#agenda" className="btn-primary">
-            <i className="fa-regular fa-calendar" /> Reservar Hora
-          </a>
+          {AGENDA_WEB_VISIBLE ? (
+            <a href="#agenda" className="btn-primary">
+              <i className="fa-regular fa-calendar" /> Reservar Hora
+            </a>
+          ) : (
+            <a
+              href={waLink("Hola Piel de Ángel, quiero reservar una hora a domicilio. Soy de (indica tu comuna).")}
+              className="btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fa-brands fa-whatsapp" /> Consulta precio y horarios
+            </a>
+          )}
+          {!AGENDA_WEB_VISIBLE && (
+            <p className="lp-wa-nota" style={{ marginTop: 14 }}>Te respondemos por WhatsApp, sin compromiso.</p>
+          )}
         </div>
       </div>
     </section>

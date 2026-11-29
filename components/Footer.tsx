@@ -1,6 +1,7 @@
 import { SERVICIOS_LP } from "@/data/servicios-lp";
 import { getPublishedServicios } from "@/lib/services-db";
 import { getHorarioAgenda, describirHorario } from "@/lib/horario-agenda";
+import { AGENDA_WEB_VISIBLE } from "@/lib/reservas";
 
 export default async function Footer() {
   // Solo se listan los servicios que Tere tiene activos en Gestión de Servicios.
@@ -58,7 +59,7 @@ export default async function Footer() {
                 ["/#agenda", "Agenda"],
                 ["/#nosotros", "Nosotros"],
                 ["/consejos", "Consejos de piel"],
-              ].map(([href, label]) => (
+              ].filter(([href]) => AGENDA_WEB_VISIBLE || href !== "/#agenda").map(([href, label]) => (
                 <li key={href}>
                   <a href={href}>{label}</a>
                 </li>

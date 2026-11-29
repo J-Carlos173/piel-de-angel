@@ -18,6 +18,7 @@ import CartDrawer from "@/components/CartDrawer";
 import Toast from "@/components/Toast";
 import RevealObserver from "@/components/RevealObserver";
 import { ciberdayActivo } from "@/lib/ciberday";
+import { AGENDA_WEB_VISIBLE } from "@/lib/reservas";
 
 // Mientras dure la campaña, el título y la descripción de la home mencionan Ciberday para aparecer en esas búsquedas.
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +43,7 @@ export default function Home() {
         <Productos />
         <Servicios />
         <Promociones />
-        <Agenda />
+        {AGENDA_WEB_VISIBLE && <Agenda />}
         <About />
         <Testimonios />
         <Instagram />

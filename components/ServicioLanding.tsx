@@ -5,12 +5,13 @@ import CartDrawer from "@/components/CartDrawer";
 import Toast from "@/components/Toast";
 import { getAllServicios } from "@/lib/services-db";
 import { COMUNAS, SERVICIOS_LP, type ServicioLP } from "@/data/servicios-lp";
+import { AGENDA_WEB_VISIBLE, PRECIOS_SERVICIOS_VISIBLES, FAQ_CUANTO_WHATSAPP, waLink } from "@/lib/reservas";
 
 const SITE = "https://www.pieldeangel.cl";
 
 export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: ServicioLP; zonas?: string[] }) {
   const url = `${SITE}/${s.slug}`;
-  const wa = `https://wa.me/56977031461?text=${encodeURIComponent(s.waTexto)}`;
+  const wa = waLink(s.waTexto);
 
   const faq = [
     ...s.faq,
@@ -22,7 +23,10 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
     },
     {
       q: "¿Cuánto cuesta y cómo reservo?",
-      a: s.faqCuanto || "El valor se coordina según tu caso. Puedes reservar tu hora desde la sección Agenda del sitio o escribirnos por WhatsApp.",
+      // Con los precios ocultos no se usa el texto de Tere (queda guardado en el panel, sin tocar).
+      a: PRECIOS_SERVICIOS_VISIBLES
+        ? s.faqCuanto || "El valor se coordina según tu caso. Puedes reservar tu hora desde la sección Agenda del sitio o escribirnos por WhatsApp."
+        : FAQ_CUANTO_WHATSAPP,
     },
   ];
 
@@ -83,13 +87,24 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
               </h1>
               <p className="lp-lead">{s.lead}</p>
               <div className="lp-actions">
-                <a href="/#agenda" className="btn-primary">
-                  <i className="fa-regular fa-calendar" /> Reservar Hora
-                </a>
-                <a href={wa} className="btn-secondary" target="_blank" rel="noopener noreferrer">
-                  <i className="fa-brands fa-whatsapp" /> Escribir por WhatsApp
-                </a>
+                {AGENDA_WEB_VISIBLE ? (
+                  <>
+                    <a href="/#agenda" className="btn-primary">
+                      <i className="fa-regular fa-calendar" /> Reservar Hora
+                    </a>
+                    <a href={wa} className="btn-secondary" target="_blank" rel="noopener noreferrer">
+                      <i className="fa-brands fa-whatsapp" /> Escribir por WhatsApp
+                    </a>
+                  </>
+                ) : (
+                  <a href={wa} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                    <i className="fa-brands fa-whatsapp" /> Consulta precio y horarios
+                  </a>
+                )}
               </div>
+              {!AGENDA_WEB_VISIBLE && (
+                <p className="lp-wa-nota">Te respondemos por WhatsApp, sin compromiso. Pregunta lo que quieras.</p>
+              )}
             </div>
             {foto && (
               <div className="lp-photo">
@@ -120,6 +135,36 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
               ))}
             </ul>
 
+            {s.porQue && (
+              <section className="lp-porque">
+                <h2>{s.porQue.titulo}</h2>
+                <p>{s.porQue.intro}</p>
+                <div className="lp-vs" role="table" aria-label={s.porQue.titulo}>
+                  <div className="lp-vs-fila lp-vs-cabecera" role="row">
+                    <span role="columnheader" />
+                    <span role="columnheader" className="lp-vs-este">{s.porQue.este}</span>
+                    <span role="columnheader">{s.porQue.otro}</span>
+                  </div>
+                  {s.porQue.filas.map((f) => (
+                    <div className="lp-vs-fila" role="row" key={f.tema}>
+                      <span role="rowheader" className="lp-vs-tema">{f.tema}</span>
+                      <span role="cell" className="lp-vs-este">
+                        <i className="fa-solid fa-check" aria-hidden="true" /> {f.este}
+                      </span>
+                      <span role="cell">{f.otro}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="lp-vs-nota">{s.porQue.nota}</p>
+                <div className="lp-wa-mini">
+                  <p>¿No sabes cuál te conviene? Escríbenos y te ayudamos a decidir.</p>
+                  <a href={wa} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                    <i className="fa-brands fa-whatsapp" /> Consulta aquí
+                  </a>
+                </div>
+              </section>
+            )}
+
             <h2>Zonas de atención a domicilio</h2>
             <div className="lp-chips">
               {zonas.map((c) => (
@@ -139,14 +184,26 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
 
             <div className="lp-cta">
               <h2 style={{ marginTop: 0 }}>Reserva tu {s.nombre.toLowerCase()}</h2>
-              <p>Elige tu horario y te confirmamos por WhatsApp.</p>
+              <p>
+                {AGENDA_WEB_VISIBLE
+                  ? "Elige tu horario y te confirmamos por WhatsApp."
+                  : "Escríbenos por WhatsApp y te contamos el valor, lo que incluye y los horarios disponibles. Sin compromiso."}
+              </p>
               <div className="lp-actions" style={{ justifyContent: "center", marginTop: 20 }}>
-                <a href="/#agenda" className="btn-primary">
-                  <i className="fa-regular fa-calendar" /> Reservar Hora
-                </a>
-                <a href={wa} className="btn-secondary" target="_blank" rel="noopener noreferrer">
-                  <i className="fa-brands fa-whatsapp" /> WhatsApp
-                </a>
+                {AGENDA_WEB_VISIBLE ? (
+                  <>
+                    <a href="/#agenda" className="btn-primary">
+                      <i className="fa-regular fa-calendar" /> Reservar Hora
+                    </a>
+                    <a href={wa} className="btn-secondary" target="_blank" rel="noopener noreferrer">
+                      <i className="fa-brands fa-whatsapp" /> WhatsApp
+                    </a>
+                  </>
+                ) : (
+                  <a href={wa} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                    <i className="fa-brands fa-whatsapp" /> Reservar por WhatsApp
+                  </a>
+                )}
               </div>
             </div>
 

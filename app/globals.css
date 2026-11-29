@@ -3027,3 +3027,22 @@ html[data-bg="bokeh"]:not([data-theme="dark"]) .hero::after {
 .footer-legal { display: block; margin-top: 8px; font-size: 0.8rem; }
 .footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: 0.85; }
 .footer-legal a:hover { opacity: 1; }
+
+/* Páginas de servicio: invitación a WhatsApp y comparación "¿por qué este y no…?" */
+.lp-wa-nota { margin: 12px 0 0; font-size: 0.85rem; color: var(--texto); opacity: 0.8; }
+.lp-porque { margin-top: 48px; }
+.lp-vs { margin: 24px 0 0; border: 1px solid var(--gris-suave); border-radius: 20px; overflow: hidden; background: var(--crema-pure); }
+.lp-vs-fila { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--gris-suave); font-size: 0.95rem; line-height: 1.6; color: var(--texto); }
+.lp-vs-cabecera { border-top: none; font-family: Montserrat, sans-serif; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--negro-soft); }
+.lp-vs-tema { font-weight: 600; color: var(--negro-soft); }
+.lp-vs-este { color: var(--negro-soft); }
+.lp-vs-este i { color: var(--rosa-deep); margin-right: 4px; }
+.lp-vs-cabecera .lp-vs-este { color: var(--rosa-deep); }
+.lp-vs-nota { margin: 18px 0 0; font-style: italic; }
+.lp-wa-mini { margin-top: 28px; padding: 24px; border-radius: 20px; background: var(--crema-pure); border: 1px solid var(--rosa-soft); text-align: center; }
+.lp-wa-mini p { margin: 0 0 16px; color: var(--negro-soft); }
+@media (max-width: 600px) {
+  .lp-vs-fila { grid-template-columns: 1fr 1fr; gap: 6px 14px; padding: 14px 16px; }
+  .lp-vs-tema { grid-column: 1 / -1; }
+  .lp-vs-cabecera span:first-child { display: none; }
+}
