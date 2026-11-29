@@ -5,7 +5,7 @@ import { fetchProductos } from "@/lib/medusa";
 import { useProductsStore } from "@/store/productsStore";
 import ProductCard from "./ProductCard";
 import { useReveal } from "@/hooks/useReveal";
-import { PRODUCTOS, type Producto } from "@/data/productos";
+import type { Producto } from "@/data/productos";
 
 type GridSize = "compact" | "mini";
 
@@ -19,22 +19,31 @@ const TEXTO_DEFAULT: TiendaTexto = {
     "Una selección curada de cosmética de alta gama para que cada día sea un ritual de cuidado. Compra fácil y rápido por WhatsApp.",
 };
 
-export default function Productos() {
+// `inicial` llega del servidor (app/page.tsx) con los productos reales, para que el HTML que lee
+// Google ya los traiga. Antes se partía de productos de ejemplo con fotos de Unsplash.
+const SIN_PRODUCTOS: Producto[] = [];
+
+export default function Productos({ inicial = SIN_PRODUCTOS }: { inicial?: Producto[] }) {
   const { setProducts } = useProductsStore();
-  const [allProducts, setAllProducts] = useState<Producto[]>(PRODUCTOS);
+  const [allProducts, setAllProducts] = useState<Producto[]>(inicial);
   const [activeTab, setActiveTab] = useState("Todos");
   const [gridSize, setGridSize] = useState<GridSize>("compact");
   const [texto, setTexto] = useState<TiendaTexto>(TEXTO_DEFAULT);
   const ref = useReveal([allProducts, activeTab]);
 
   useEffect(() => {
+    if (inicial.length > 0) {
+      setProducts(inicial);
+      return;
+    }
+    // Respaldo: si el servidor no pudo leer la base, se piden desde el navegador como antes.
     fetchProductos().then((remote) => {
       if (remote.length > 0) {
         setProducts(remote);
         setAllProducts(remote);
       }
     });
-  }, [setProducts]);
+  }, [inicial, setProducts]);
 
   useEffect(() => {
     fetch("/api/content/tienda")

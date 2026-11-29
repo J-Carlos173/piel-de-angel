@@ -5,7 +5,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { COMUNAS, slugParaServicio } from "@/data/servicios-lp";
 import { AGENDA_WEB_VISIBLE, PRECIOS_SERVICIOS_VISIBLES, waLink } from "@/lib/reservas";
 
-type Servicio = {
+export type ServicioTarjeta = {
   id: string;
   title: string;
   description: string;
@@ -15,25 +15,26 @@ type Servicio = {
   categoria: string;
 };
 
-const FALLBACK: Servicio[] = [
-  { id: "1", title: "Limpieza Facial",      description: "Una purificación profunda que elimina impurezas y devuelve frescura, luminosidad y suavidad a tu rostro.",                                                         thumbnail: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80", precio: 0, duracion: 0, categoria: "Facial"     },
-  { id: "2", title: "Lifting de Pestañas",  description: "El lifting de pestañas curva y realza las pestañas naturales desde la raíz, con efecto de mirada abierta, natural y duradero. Sin extensiones, sin mantenimiento diario.", thumbnail: "https://images.unsplash.com/photo-1583241800698-9c2e5a4eb31a?w=600&q=80", precio: 0, duracion: 0, categoria: "Pestañas"  },
-  { id: "3", title: "Hidratación Facial",   description: "Restaura la hidratación profunda de tu piel con activos premium que la dejan radiante, elástica y suave.",                                                         thumbnail: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80", precio: 0, duracion: 0, categoria: "Facial"     },
-  { id: "4", title: "Tratamientos Faciales",description: "Protocolos personalizados anti-edad, despigmentantes y revitalizantes para resultados visibles desde la primera sesión.",                                           thumbnail: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80", precio: 0, duracion: 0, categoria: "Tratamiento"},
-  { id: "5", title: "Skincare Premium",     description: "Selección curada de cosmética profesional para que tu rutina en casa potencie los resultados de cada tratamiento.",                                                 thumbnail: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80", precio: 0, duracion: 0, categoria: "Skincare"   },
-  { id: "6", title: "Ritual de Bienestar",  description: "Una experiencia completa de relajación y cuidado: masaje facial, aromaterapia y un mimo de pies a cabeza.",                                                       thumbnail: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=600&q=80", precio: 0, duracion: 0, categoria: "Bienestar"  },
-];
-
 function fmtPrecio(n: number) {
   return "$" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
-export default function Servicios() {
-  const [servicios, setServicios] = useState<Servicio[]>(FALLBACK);
-  const [zonas, setZonas] = useState<string[]>(COMUNAS);
+// `inicial` y `zonasIniciales` llegan del servidor (app/page.tsx) con los servicios reales, para que
+// el HTML que lee Google ya los traiga. Antes se partía de 6 tarjetas de ejemplo con fotos de Unsplash.
+export default function Servicios({
+  inicial = [],
+  zonasIniciales = [],
+}: {
+  inicial?: ServicioTarjeta[];
+  zonasIniciales?: string[];
+}) {
+  const [servicios, setServicios] = useState<ServicioTarjeta[]>(inicial);
+  const [zonas, setZonas] = useState<string[]>(zonasIniciales.length > 0 ? zonasIniciales : COMUNAS);
   const ref = useReveal([servicios]);
 
   useEffect(() => {
+    // Respaldo: si el servidor no pudo leer la base, se piden desde el navegador como antes.
+    if (inicial.length > 0) return;
     fetch("/api/services")
       .then((r) => r.json())
       .then((data) => {
@@ -41,7 +42,7 @@ export default function Servicios() {
         if (data.zonas?.length > 0) setZonas(data.zonas);
       })
       .catch(() => {});
-  }, []);
+  }, [inicial.length]);
 
   return (
     <section className="servicios" id="servicios" ref={ref}>

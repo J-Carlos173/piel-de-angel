@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Términos y Condiciones | Piel de Ángel",
   description: "Términos y condiciones de compra de Piel de Ángel — Sociedad de Inversiones Ángeles SPA.",
+  // Sin esto hereda la canónica de la portada (app/layout.tsx) y Google la trata como copia del inicio.
+  alternates: { canonical: "https://www.pieldeangel.cl/terminos" },
 };
 
 export default function TerminosPage() {

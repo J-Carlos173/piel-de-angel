@@ -19,6 +19,38 @@ import Toast from "@/components/Toast";
 import RevealObserver from "@/components/RevealObserver";
 import { ciberdayActivo } from "@/lib/ciberday";
 import { AGENDA_WEB_VISIBLE } from "@/lib/reservas";
+import { getPublishedServicios } from "@/lib/services-db";
+import { getPublishedProducts } from "@/lib/products-db";
+import { getZonasDomicilio } from "@/lib/servicios-lp-content";
+import { mapProduct } from "@/lib/medusa";
+import type { ServicioTarjeta } from "@/components/Servicios";
+import type { Producto } from "@/data/productos";
+
+// Servicios, comunas y productos reales leídos en el servidor: así el HTML que recibe Google (y lo
+// que se ve al cargar) ya trae la información de Tere y no tarjetas de ejemplo. Cada lectura falla
+// por separado; si alguna falla, el componente la pide desde el navegador como antes.
+async function datosIniciales() {
+  const [servicios, zonas, productos] = await Promise.all([
+    getPublishedServicios()
+      .then((rows): ServicioTarjeta[] =>
+        rows.map((s) => ({
+          id: String(s.id),
+          title: s.title ?? "",
+          description: s.description ?? "",
+          thumbnail: s.thumbnail ?? "",
+          precio: Number(s.precio ?? 0),
+          duracion: Number(s.duracion ?? 0),
+          categoria: s.categoria ?? "",
+        })),
+      )
+      .catch((): ServicioTarjeta[] => []),
+    getZonasDomicilio().catch((): string[] => []),
+    getPublishedProducts()
+      .then((rows): Producto[] => rows.map(mapProduct))
+      .catch((): Producto[] => []),
+  ]);
+  return { servicios, zonas, productos };
+}
 
 // Mientras dure la campaña, el título y la descripción de la home mencionan Ciberday para aparecer en esas búsquedas.
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,14 +66,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function Home() {
+export default async function Home() {
+  const { servicios, zonas, productos } = await datosIniciales();
   return (
     <>
       <Navbar />
       <Hero />
       <RevealObserver>
-        <Productos />
-        <Servicios />
+        <Productos inicial={productos} />
+        <Servicios inicial={servicios} zonasIniciales={zonas} />
         <Promociones />
         {AGENDA_WEB_VISIBLE && <Agenda />}
         <About />

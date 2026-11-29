@@ -87,8 +87,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
+        // Medidas reales del archivo (el logo es cuadrado).
+        width: 2250,
+        height: 2250,
         alt: "Piel de Ángel — Skincare Premium Chile",
       },
     ],

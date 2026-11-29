@@ -18,12 +18,26 @@ const TITULO = "Ciberday · Protector solar −30% y ojos y pestañas −20% · 
 const DESCRIPCION =
   "Ofertas Ciberday en Piel de Ángel: protectores solares con 30% de descuento y sérums y contornos para ojos y pestañas con 20% de descuento. Skincare coreano con envío a todo Chile. Hasta el 11 de octubre.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITULO },
-  description: DESCRIPCION,
-  alternates: { canonical: URL },
-  openGraph: { type: "website", locale: "es_CL", url: URL, siteName: "Piel de Ángel", title: TITULO, description: DESCRIPCION },
-};
+// Se calcula en cada render: fuera de campaña la página queda "noindex" (y sale del sitemap),
+// y al volver a activarse en lib/ciberday.ts se indexa sola otra vez.
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: { absolute: TITULO },
+    description: DESCRIPCION,
+    alternates: { canonical: URL },
+    robots: ciberdayActivo() ? { index: true, follow: true } : { index: false, follow: true },
+    openGraph: {
+      type: "website",
+      locale: "es_CL",
+      url: URL,
+      siteName: "Piel de Ángel",
+      title: TITULO,
+      description: DESCRIPCION,
+      // El openGraph propio reemplaza al del layout, así que la imagen hay que repetirla.
+      images: [{ url: `${SITE}/og-image.jpg`, width: 2250, height: 2250, alt: "Piel de Ángel" }],
+    },
+  };
+}
 
 const fechaFin = CIBERDAY_FIN.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "America/Santiago" });
 

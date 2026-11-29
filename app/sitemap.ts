@@ -3,6 +3,7 @@ import { SERVICIOS_LP } from "@/data/servicios-lp";
 import { getPublishedProducts } from "@/lib/products-db";
 import { getPublishedServicios } from "@/lib/services-db";
 import { slugProducto } from "@/lib/slug";
+import { ciberdayActivo } from "@/lib/ciberday";
 
 const BASE = "https://www.pieldeangel.cl";
 
@@ -35,7 +36,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
-    { url: `${BASE}/ciberday`,       lastModified: new Date(), changeFrequency: "daily",   priority: 0.9  },
+    // Solo durante la campaña: fuera de ella la página está en noindex.
+    ...(ciberdayActivo()
+      ? [{ url: `${BASE}/ciberday`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.9 }]
+      : []),
     { url: `${BASE}/consejos`,      lastModified: new Date(), changeFrequency: "monthly", priority: 0.7  },
     { url: `${BASE}/terminos`,      lastModified: new Date(), changeFrequency: "yearly",  priority: 0.3  },
     { url: `${BASE}/privacidad`,    lastModified: new Date(), changeFrequency: "yearly",  priority: 0.3  },

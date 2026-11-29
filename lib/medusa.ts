@@ -1,7 +1,8 @@
 import { Producto } from "@/data/productos";
 
+// Se usa también en el servidor (app/page.tsx) para entregar la tienda ya armada en el HTML.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapProduct(p: any): Producto {
+export function mapProduct(p: any): Producto {
   return {
     id:          p.id,
     nombre:      p.title ?? "",
