@@ -30,6 +30,20 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
     },
   ];
 
+  let foto = "";
+  let otros: ServicioLP[] = [];
+  try {
+    const servicios = await getAllServicios();
+    const publicados = servicios.filter((x) => x.status === "published");
+    const propio = publicados.find((x) => s.match.test(x.title));
+    foto = propio?.thumbnail ?? "";
+    // Solo se enlazan páginas de servicios que Tere tiene publicados, para no llevar a una página oculta.
+    otros = SERVICIOS_LP.filter((o) => o.slug !== s.slug && publicados.some((p) => o.match.test(p.title)));
+  } catch {}
+
+  // Fotos del servicio para Google (la de portada primero): le sirven para elegir la miniatura.
+  const fotosLd = [foto, s.foto2].filter((x): x is string => Boolean(x));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -42,7 +56,17 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
         description: s.metaDescription,
         provider: { "@id": `${SITE}/#business` },
         areaServed: zonas.map((name) => ({ "@type": "City", name })),
+        ...(fotosLd.length > 0 ? { image: fotosLd } : {}),
       },
+      ...(fotosLd.length > 0
+        ? [{
+            "@type": "WebPage",
+            "@id": url,
+            url,
+            name: s.metaTitle,
+            primaryImageOfPage: { "@type": "ImageObject", url: fotosLd[0] },
+          }]
+        : []),
       {
         "@type": "FAQPage",
         mainEntity: faq.map(({ q, a }) => ({
@@ -61,17 +85,6 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
     ],
   };
 
-  let foto = "";
-  let otros: ServicioLP[] = [];
-  try {
-    const servicios = await getAllServicios();
-    const publicados = servicios.filter((x) => x.status === "published");
-    const propio = publicados.find((x) => s.match.test(x.title));
-    foto = propio?.thumbnail ?? "";
-    // Solo se enlazan páginas de servicios que Tere tiene publicados, para no llevar a una página oculta.
-    otros = SERVICIOS_LP.filter((o) => o.slug !== s.slug && publicados.some((p) => o.match.test(p.title)));
-  } catch {}
-
   return (
     <>
       <Navbar />
@@ -82,7 +95,8 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
             <div>
               <span className="eyebrow">Estética a domicilio</span>
               <h1>
-                {s.h1}
+                {/* El espacio no se ve (el <em> va en otra línea), pero sin él Google lee "pestañasa domicilio". */}
+                {s.h1}{" "}
                 <em>{s.h1em}</em>
               </h1>
               <p className="lp-lead">{s.lead}</p>

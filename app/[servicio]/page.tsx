@@ -31,6 +31,15 @@ export async function generateMetadata({ params }: { params: Promise<{ servicio:
   const overrides = await getServiciosLPOverrides();
   const s = mergeServicioLP(base, overrides[base.slug]);
   const url = `${SITE}/${s.slug}`;
+  // La foto que Tere sube para el servicio es la que se comparte y la que Google puede usar como
+  // miniatura en los resultados (antes era el logo). Sin medidas: varían según la foto que suba.
+  let foto = "";
+  try {
+    foto = (await getPublishedServicios()).find((p) => base.match.test(p.title))?.thumbnail ?? "";
+  } catch {}
+  const imagen = foto
+    ? { url: foto, alt: `${s.nombre} a domicilio — Piel de Ángel` }
+    : { url: "/og-image.jpg", width: 2250, height: 2250, alt: `${s.nombre} — Piel de Ángel` };
   return {
     title: s.metaTitle,
     description: s.metaDescription,
@@ -42,7 +51,13 @@ export async function generateMetadata({ params }: { params: Promise<{ servicio:
       siteName: "Piel de Ángel",
       title: `${s.metaTitle} · Piel de Ángel`,
       description: s.metaDescription,
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${s.nombre} — Piel de Ángel` }],
+      images: [imagen],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${s.metaTitle} · Piel de Ángel`,
+      description: s.metaDescription,
+      images: [imagen.url],
     },
   };
 }

@@ -75,7 +75,10 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    // Permite a Google usar imágenes grandes (miniaturas) y fragmentos completos en los resultados.
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
     type: "website",
