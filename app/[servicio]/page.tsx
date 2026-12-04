@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import ServicioLanding from "@/components/ServicioLanding";
+import LiftingLanding from "@/components/LiftingLanding";
 import { SERVICIOS_LP } from "@/data/servicios-lp";
 import { getServiciosLPOverrides, getZonasDomicilio, mergeServicioLP } from "@/lib/servicios-lp-content";
 import { getPublishedServicios } from "@/lib/services-db";
@@ -75,5 +76,6 @@ export default async function ServicioPage({ params }: { params: Promise<{ servi
     getZonasDomicilio(),
   ]);
   const s = mergeServicioLP(base, overrides[base.slug]);
-  return <ServicioLanding s={s} zonas={zonas} />;
+  // Las páginas con diseño especial (hoy solo lifting) usan su propio componente; el resto, el normal.
+  return s.premium ? <LiftingLanding s={s} zonas={zonas} /> : <ServicioLanding s={s} zonas={zonas} />;
 }

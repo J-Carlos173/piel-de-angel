@@ -3,95 +3,20 @@ import Footer from "@/components/Footer";
 import WhatsappFloat from "@/components/WhatsappFloat";
 import CartDrawer from "@/components/CartDrawer";
 import Toast from "@/components/Toast";
-import AntesDespues from "@/components/lp/AntesDespues";
-import { getAllServicios } from "@/lib/services-db";
-import { COMUNAS, SERVICIOS_LP, type ServicioLP } from "@/data/servicios-lp";
-import { AGENDA_WEB_VISIBLE, PRECIOS_SERVICIOS_VISIBLES, FAQ_CUANTO_WHATSAPP, waLink } from "@/lib/reservas";
-
-const SITE = "https://www.pieldeangel.cl";
+import { COMUNAS, type ServicioLP } from "@/data/servicios-lp";
+import { AGENDA_WEB_VISIBLE, waLink } from "@/lib/reservas";
+import { faqCompleta, fotoYOtros, jsonLdServicio } from "@/lib/servicio-lp-datos";
 
 export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: ServicioLP; zonas?: string[] }) {
-  const url = `${SITE}/${s.slug}`;
   const wa = waLink(s.waTexto);
-  const premium = Boolean(s.premium);
-  const hayAntesDespues = premium && Boolean(s.fotoAntes && s.fotoDespues);
-
-  const faq = [
-    ...s.faq,
-    {
-      q: "¿En qué comunas atienden?",
-      a: zonas.length > 1
-        ? `Atendemos a domicilio en ${zonas.slice(0, -1).join(", ")} y ${zonas[zonas.length - 1]}. Si vives en otra zona, escríbenos y lo revisamos.`
-        : `Atendemos a domicilio en ${zonas[0] ?? "Santiago"}. Si vives en otra zona, escríbenos y lo revisamos.`,
-    },
-    {
-      q: "¿Cuánto cuesta y cómo reservo?",
-      // Con los precios ocultos no se usa el texto de Tere (queda guardado en el panel, sin tocar).
-      a: PRECIOS_SERVICIOS_VISIBLES
-        ? s.faqCuanto || "El valor se coordina según tu caso. Puedes reservar tu hora desde la sección Agenda del sitio o escribirnos por WhatsApp."
-        : FAQ_CUANTO_WHATSAPP,
-    },
-  ];
-
-  let foto = "";
-  let otros: ServicioLP[] = [];
-  try {
-    const servicios = await getAllServicios();
-    const publicados = servicios.filter((x) => x.status === "published");
-    const propio = publicados.find((x) => s.match.test(x.title));
-    foto = propio?.thumbnail ?? "";
-    // Solo se enlazan páginas de servicios que Tere tiene publicados, para no llevar a una página oculta.
-    otros = SERVICIOS_LP.filter((o) => o.slug !== s.slug && publicados.some((p) => o.match.test(p.title)));
-  } catch {}
-
-  // Fotos del servicio para Google (la de portada primero): le sirven para elegir la miniatura.
-  const fotosLd = [foto, s.foto2].filter((x): x is string => Boolean(x));
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": `${url}#servicio`,
-        name: `${s.nombre} a domicilio`,
-        serviceType: s.nombre,
-        url,
-        description: s.metaDescription,
-        provider: { "@id": `${SITE}/#business` },
-        areaServed: zonas.map((name) => ({ "@type": "City", name })),
-        ...(fotosLd.length > 0 ? { image: fotosLd } : {}),
-      },
-      ...(fotosLd.length > 0
-        ? [{
-            "@type": "WebPage",
-            "@id": url,
-            url,
-            name: s.metaTitle,
-            primaryImageOfPage: { "@type": "ImageObject", url: fotosLd[0] },
-          }]
-        : []),
-      {
-        "@type": "FAQPage",
-        mainEntity: faq.map(({ q, a }) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: SITE },
-          { "@type": "ListItem", position: 2, name: s.nombre, item: url },
-        ],
-      },
-    ],
-  };
+  const faq = faqCompleta(s, zonas);
+  const { foto, otros } = await fotoYOtros(s);
+  const jsonLd = jsonLdServicio(s, zonas, faq, foto);
 
   return (
     <>
       <Navbar />
-      <main className={premium ? "lp lp-premium" : "lp"}>
+      <main className="lp">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="container">
           <div className={`lp-hero${foto ? "" : " sin-foto"}`}>
@@ -123,45 +48,14 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
                 <p className="lp-wa-nota">Te respondemos por WhatsApp, sin compromiso. Pregunta lo que quieras.</p>
               )}
             </div>
-            {foto && !premium && (
+            {foto && (
               <div className="lp-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={foto} alt={`${s.nombre} a domicilio — Piel de Ángel`} />
               </div>
             )}
-            {foto && premium && (
-              // La foto va en un arco con dos capas detrás que se mueven a distinto ritmo al bajar: da profundidad.
-              <div className="lp-escena">
-                <span className="lp-capa lp-capa-brillo" aria-hidden="true" />
-                <span className="lp-capa lp-capa-arco" aria-hidden="true" />
-                <span className="lp-capa lp-capa-linea" aria-hidden="true" />
-                <div className="lp-photo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={foto} alt={`${s.nombre} a domicilio — Piel de Ángel`} fetchPriority="high" />
-                </div>
-                {s.destacado && (
-                  <span className="lp-destacado">
-                    <i className="fa-regular fa-clock" aria-hidden="true" /> {s.destacado}
-                  </span>
-                )}
-              </div>
-            )}
           </div>
-        </div>
 
-        {hayAntesDespues && (
-          <section className="lp-resultado">
-            <div className="container">
-              <div className="lp-ad">
-                <h2>Antes y después</h2>
-                <p>Desliza la línea para comparar.</p>
-                <AntesDespues antes={s.fotoAntes!} despues={s.fotoDespues!} nombre={s.nombre} />
-              </div>
-            </div>
-          </section>
-        )}
-
-        <div className="container">
           <div className="lp-body">
             <h2>{s.queEs.titulo}</h2>
             <p>{s.queEs.texto}</p>
@@ -177,7 +71,7 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
             )}
 
             <h2>Es para ti si…</h2>
-            <ul className={premium ? "lp-parati" : undefined}>
+            <ul>
               {s.paraTi.map((t) => (
                 <li key={t}>{t}</li>
               ))}

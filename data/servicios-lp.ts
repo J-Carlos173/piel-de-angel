@@ -22,10 +22,17 @@ export type ServicioLP = {
   /** Fotos reales de antes y después (las sube Tere en el panel). Si falta una, no se muestra la sección. */
   fotoAntes?: string;
   fotoDespues?: string;
-  /** Diseño especial (foto en arco con profundidad, checks, antes y después). Hoy solo lifting. */
+  /** Diseño especial (components/LiftingLanding.tsx). Hoy solo lifting. */
   premium?: boolean;
-  /** Dato corto que flota sobre la foto de arriba (solo en código). */
-  destacado?: string;
+  /** Franja de datos clave bajo la portada (solo en código, diseño especial). */
+  datos?: { valor: string; texto: string }[];
+  /** Pasos de la sesión, en orden (solo en código, diseño especial). */
+  pasos?: { titulo: string; texto: string }[];
+  /**
+   * Versión liviana de la foto del panel (WebP en /public). Solo se usa mientras la foto del panel
+   * siga siendo `origen`; si Tere la cambia, se muestra la nueva tal cual.
+   */
+  fotoOptimizada?: { origen: string; src: string; srcSet: string };
   /** Comparación "¿por qué este y no la alternativa típica?" (solo en código, no se edita en el panel). */
   porQue?: {
     titulo: string;
@@ -79,7 +86,21 @@ export const SERVICIOS_LP: ServicioLP[] = [
     ],
     waTexto: "Hola, quiero reservar un lifting de pestañas a domicilio.",
     premium: true,
-    destacado: "Dura entre 6 y 8 semanas",
+    datos: [
+      { valor: "6 a 8 semanas", texto: "Lo que dura el resultado" },
+      { valor: "Sin extensiones", texto: "Solo tus pestañas naturales" },
+      { valor: "En tu casa", texto: "Vamos hasta tu comuna" },
+    ],
+    pasos: [
+      { titulo: "Conversamos", texto: "Antes de empezar vemos qué efecto quieres y revisamos si el tratamiento es adecuado para ti." },
+      { titulo: "Levantamos tus pestañas", texto: "Con los ojos cerrados y en la comodidad de tu casa, elevamos y curvamos tus pestañas desde la raíz. Incluye tinte, botox y sérum." },
+      { titulo: "Te dejamos indicaciones", texto: "Al terminar te explicamos los cuidados para que el resultado dure más." },
+    ],
+    fotoOptimizada: {
+      origen: "https://3k2x20xraaunghs0.public.blob.vercel-storage.com/productos/1779156149600-Gemini_Generated_Image_ttnmjfttnmjfttnm.png",
+      src: "/images/lifting/hero-1024.webp",
+      srcSet: "/images/lifting/hero-640.webp 640w, /images/lifting/hero-1024.webp 1024w",
+    },
     porQue: {
       titulo: "¿Por qué lifting y no extensiones o pestañas postizas?",
       intro:

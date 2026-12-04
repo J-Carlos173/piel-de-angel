@@ -99,9 +99,17 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   `/#servicios`, `noindex`) si el servicio correspondiente está en "Borrador". El texto de cada
   página es editable y se guarda como *override* en `settings.servicios_lp_contenido`
   (`lib/servicios-lp-content.ts`), sin perder el original si se borra el override.
-  Desde 2026-12-03 **solo lifting** (`premium: true` en `data/servicios-lp.ts`, clase
-  `.lp-premium`) lleva la foto en un arco con capas que se mueven al bajar (`.lp-escena`, CSS
-  puro) y un comparador "Antes y después" (`components/lp/AntesDespues.tsx`) que solo aparece si Tere sube
+  Las 5 páginas normales usan `components/ServicioLanding.tsx` (clases `.lp-*`). **Solo lifting**
+  (`premium: true` en `data/servicios-lp.ts`) usa su propio diseño editorial,
+  `components/LiftingLanding.tsx` (clases `.lpp-*` en `app/globals.css`): foto a sangre hasta el
+  borde derecho, franja de datos (`datos`), pasos de la sesión (`pasos`), reseñas aprobadas que
+  mencionan "lift", franja oscura con la comparación y cierre sobre la foto. Lo que comparten
+  ambas (FAQ completa, foto del panel, otros servicios, JSON-LD) está en `lib/servicio-lp-datos.ts`.
+  Un cambio de diseño pedido "para lifting" va solo en `.lpp-*`/LiftingLanding, nunca en `.lp-*`.
+  La portada usa copias WebP livianas (`public/images/lifting/hero-*.webp`, `fotoOptimizada`), que
+  solo se usan mientras la foto del panel sea la misma (`fotoOptimizada.origen`); si Tere la
+  cambia, se muestra la suya tal cual (y conviene regenerar las WebP).
+  El comparador "Antes y después" (`components/lp/AntesDespues.tsx`) solo aparece si Tere sube
   las dos fotos en `/admin/servicios/paginas` (`fotoAntes`/`fotoDespues` en el override). Nunca
   rellenar el antes/después con fotos inventadas o de otra persona: tienen que ser de una clienta
   real de Tere.
