@@ -11,6 +11,7 @@ export default async function PaginasServiciosPage() {
     return {
       slug: base.slug,
       nombre: base.nombre,
+      premium: Boolean(base.premium),
       lead: actual.lead,
       metaDescription: actual.metaDescription,
       queEsTitulo: actual.queEs.titulo,

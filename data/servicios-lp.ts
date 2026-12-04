@@ -22,6 +22,8 @@ export type ServicioLP = {
   /** Fotos reales de antes y después (las sube Tere en el panel). Si falta una, no se muestra la sección. */
   fotoAntes?: string;
   fotoDespues?: string;
+  /** Diseño especial (foto en arco con profundidad, checks, antes y después). Hoy solo lifting. */
+  premium?: boolean;
   /** Dato corto que flota sobre la foto de arriba (solo en código). */
   destacado?: string;
   /** Comparación "¿por qué este y no la alternativa típica?" (solo en código, no se edita en el panel). */
@@ -76,6 +78,7 @@ export const SERVICIOS_LP: ServicioLP[] = [
       },
     ],
     waTexto: "Hola, quiero reservar un lifting de pestañas a domicilio.",
+    premium: true,
     destacado: "Dura entre 6 y 8 semanas",
     porQue: {
       titulo: "¿Por qué lifting y no extensiones o pestañas postizas?",

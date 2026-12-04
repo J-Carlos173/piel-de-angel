@@ -2929,14 +2929,16 @@ html[data-bg="bokeh"]:not([data-theme="dark"]) .hero::after {
 .lp-hero h1 em { display: block; color: var(--rosa-deep); font-style: italic; }
 .lp-lead { font-size: 1.05rem; line-height: 1.8; color: var(--texto); max-width: 520px; margin: 0 0 30px; }
 .lp-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-/* Foto de arriba: un arco (la curva de una pestaña levantada) con capas detrás que dan profundidad. */
+.lp-photo { border-radius: 28px; overflow: hidden; box-shadow: var(--sombra-card); aspect-ratio: 4 / 5; background: var(--rosa-soft); }
+.lp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Solo lifting (.lp-premium): foto en un arco (la curva de una pestaña levantada) con capas detrás que dan profundidad. */
 .lp-escena { position: relative; width: min(100%, 440px); margin: 0 auto; isolation: isolate; }
-.lp-photo {
-  position: relative; z-index: 2; aspect-ratio: 4 / 5; overflow: hidden;
-  border-radius: 999px 999px 32px 32px; background: var(--rosa-soft);
+.lp-escena .lp-photo {
+  position: relative; z-index: 2; aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 32px 32px;
   box-shadow: 0 40px 80px -30px rgba(122, 74, 84, 0.45), 0 12px 30px -12px rgba(122, 74, 84, 0.25);
 }
-.lp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: lp-asentar 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.lp-escena .lp-photo img { animation: lp-asentar 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 .lp-capa { position: absolute; inset: 0; border-radius: 999px 999px 32px 32px; pointer-events: none; }
 .lp-capa-brillo {
   inset: -14% -18%; z-index: 0; border-radius: 50%;
@@ -2981,7 +2983,9 @@ html[data-theme="dark"] .lp-capa-arco { background: #5a3d44; }
 @media (max-width: 860px) {
   .lp { padding-top: 110px; }
   .lp-hero { grid-template-columns: 1fr; gap: 36px; }
+  .lp-photo { aspect-ratio: 4 / 3; }
   .lp-escena { width: min(78%, 360px); margin-bottom: 12px; }
+  .lp-escena .lp-photo { aspect-ratio: 4 / 5; }
   .lp-destacado { left: -8%; bottom: 22px; font-size: 0.8rem; padding: 10px 15px; }
   .lp-actions .btn-primary, .lp-actions .btn-secondary { width: 100%; justify-content: center; }
 }
@@ -3030,7 +3034,7 @@ html[data-theme="dark"] .lp-capa-arco { background: #5a3d44; }
   display: grid; place-items: center; font-size: 0.75rem; line-height: 1; color: #fff; background: var(--rosa-deep);
 }
 /* Las respuestas con varias líneas (por ejemplo los cuidados) se ven con sus saltos de línea. */
-.lp-faq details p { white-space: pre-line; }
+.lp-premium .lp-faq details p { white-space: pre-line; }
 
 @media (max-width: 860px) {
   .lp-resultado { margin-top: 64px; padding: 64px 0; }
@@ -3051,7 +3055,7 @@ html[data-theme="dark"] .lp-capa-arco { background: #5a3d44; }
 @keyframes lp-par-dato { to { translate: 0 -90px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-photo img, .lp-capa-brillo, .lp-capa-arco, .lp-capa-linea, .lp-destacado { animation: none !important; }
+  .lp-escena .lp-photo img, .lp-capa-brillo, .lp-capa-arco, .lp-capa-linea, .lp-destacado { animation: none !important; }
 }
 
 /* ===== PAGINA DE ENLACES (biografia de Instagram) ===== */

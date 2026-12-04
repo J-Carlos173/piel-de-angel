@@ -9,6 +9,8 @@ type Faq = { q: string; a: string };
 type PaginaServicio = {
   slug: string;
   nombre: string;
+  /** Solo las páginas con el diseño especial muestran el antes y después. */
+  premium: boolean;
   lead: string;
   metaDescription: string;
   queEsTitulo: string;
@@ -333,6 +335,7 @@ export default function PaginasClient({
             <p style={{ margin: "6px 0 0", fontSize: 10, color: textMuted, ...MONO }}>La foto principal de arriba se cambia en Gestión de Servicios.</p>
           </div>
 
+          {p.premium && (
           <div style={{ marginBottom: 18 }}>
             <label style={labelStyle}>Antes y después</label>
             <p style={{ margin: "0 0 12px", fontSize: 12, color: textMuted, ...MONO }}>
@@ -351,6 +354,7 @@ export default function PaginasClient({
               </div>
             </div>
           </div>
+          )}
 
           <div style={{ marginBottom: 18 }}>
             <label style={labelStyle}>Es para ti si… (lo que incluye / a quién le sirve)</label>

@@ -13,7 +13,8 @@ const SITE = "https://www.pieldeangel.cl";
 export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: ServicioLP; zonas?: string[] }) {
   const url = `${SITE}/${s.slug}`;
   const wa = waLink(s.waTexto);
-  const hayAntesDespues = Boolean(s.fotoAntes && s.fotoDespues);
+  const premium = Boolean(s.premium);
+  const hayAntesDespues = premium && Boolean(s.fotoAntes && s.fotoDespues);
 
   const faq = [
     ...s.faq,
@@ -90,7 +91,7 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
   return (
     <>
       <Navbar />
-      <main className="lp">
+      <main className={premium ? "lp lp-premium" : "lp"}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="container">
           <div className={`lp-hero${foto ? "" : " sin-foto"}`}>
@@ -122,7 +123,13 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
                 <p className="lp-wa-nota">Te respondemos por WhatsApp, sin compromiso. Pregunta lo que quieras.</p>
               )}
             </div>
-            {foto && (
+            {foto && !premium && (
+              <div className="lp-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={foto} alt={`${s.nombre} a domicilio — Piel de Ángel`} />
+              </div>
+            )}
+            {foto && premium && (
               // La foto va en un arco con dos capas detrás que se mueven a distinto ritmo al bajar: da profundidad.
               <div className="lp-escena">
                 <span className="lp-capa lp-capa-brillo" aria-hidden="true" />
@@ -170,7 +177,7 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
             )}
 
             <h2>Es para ti si…</h2>
-            <ul className="lp-parati">
+            <ul className={premium ? "lp-parati" : undefined}>
               {s.paraTi.map((t) => (
                 <li key={t}>{t}</li>
               ))}
