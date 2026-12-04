@@ -122,6 +122,9 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   un navegador marcado con `?no_contar=1` (queda guardado en ese navegador; `?no_contar=0` lo
   desmarca). **Al revisar el sitio en vivo con Playwright, entrar siempre con `?no_contar=1`**: el
   Chrome de Playwright no se declara automático y, si no, suma visitas falsas a las cifras de Tere.
+  Si igual se cuela una visita de prueba: `POST /api/admin/visitas` (sesión del panel) con
+  `{ path, fecha: "AAAA-MM-DD", restar }` resta esas visitas sin bajar de 0. **Nunca usar
+  `/api/admin/reset-data`** para esto: borra todo el contador, las órdenes y las reseñas.
 
 ## Tablas de la base de datos
 
