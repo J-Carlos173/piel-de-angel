@@ -101,9 +101,13 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   (`lib/servicios-lp-content.ts`), sin perder el original si se borra el override.
   Las 5 páginas normales usan `components/ServicioLanding.tsx` (clases `.lp-*`). **Solo lifting**
   (`premium: true` en `data/servicios-lp.ts`) usa su propio diseño editorial,
-  `components/LiftingLanding.tsx` (clases `.lpp-*` en `app/globals.css`): foto a sangre hasta el
-  borde derecho, franja de datos (`datos`), pasos de la sesión (`pasos`), reseñas aprobadas que
-  mencionan "lift", franja oscura con la comparación y cierre sobre la foto. Lo que comparten
+  `components/LiftingLanding.tsx` (clases `.lpp-*` en `app/globals.css`): foto en un marco
+  contenido (máx. 430 px) con dos capas detrás que se mueven a otra velocidad al bajar, franja de
+  datos (`datos`), pasos de la sesión (`pasos`), reseñas aprobadas que mencionan "lift", franja
+  oscura con la comparación y cierre oscuro. La foto **nunca** a todo el ancho ni de fondo: es un
+  primer plano de un ojo y en pantallas anchas queda gigante (Carlos lo rechazó). Movimiento solo
+  con CSS (entrada al abrir + `animation-timeline: scroll()/view()`), apagado con
+  `prefers-reduced-motion`; probar en 1280, 1440, 1920, 2560 y celular antes de publicar. Lo que comparten
   ambas (FAQ completa, foto del panel, otros servicios, JSON-LD) está en `lib/servicio-lp-datos.ts`.
   Un cambio de diseño pedido "para lifting" va solo en `.lpp-*`/LiftingLanding, nunca en `.lp-*`.
   La portada usa copias WebP livianas (`public/images/lifting/hero-*.webp`, `fotoOptimizada`), que

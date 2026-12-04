@@ -3082,28 +3082,33 @@ html[data-theme="dark"] .lpp { --lpp-linea: rgba(238, 229, 225, 0.14); }
 .lpp-boton-rosa:hover { background: #F7EFEA; border-color: #F7EFEA; color: var(--lpp-tinta); }
 html[data-theme="dark"] .lpp-boton:not(.lpp-boton-linea) { background: var(--rosa-deep); border-color: var(--rosa-deep); color: #fff; }
 
-/* Portada: texto a la izquierda, la foto llega hasta el borde derecho de la pantalla */
-.lpp-hero {
-  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  min-height: min(820px, calc(100svh - 92px));
-  /* El texto se alinea con el resto de la página (.lpp-wrap); la foto llega al borde derecho */
-  padding: 0 0 0 max(4%, calc((100% - 1240px) / 2));
+/* Portada: texto a la izquierda y la foto en un marco contenido (no crece en pantallas anchas:
+   a todo el ancho el ojo quedaba gigante), con dos capas detrás que dan profundidad */
+.lpp-hero { padding: 0; overflow-x: clip; }
+.lpp-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(40px, 6vw, 96px);
+  align-items: center; min-height: min(760px, calc(100svh - 92px)); padding: 48px 0 104px;
 }
-.lpp-hero.sin-foto { grid-template-columns: 1fr; min-height: 0; }
-.lpp-hero-texto { align-self: center; padding: 56px clamp(32px, 5vw, 80px) 72px 0; }
+.lpp-hero-grid.sin-foto { grid-template-columns: 1fr; min-height: 0; }
 .lpp-hero h1 {
   font-family: var(--lpp-serif); font-weight: 300; color: var(--negro-soft);
-  font-size: clamp(3.1rem, 6.4vw, 6rem); line-height: 0.94; letter-spacing: -0.015em; margin: 18px 0 30px;
+  font-size: clamp(3.1rem, 6vw, 5.6rem); line-height: 0.98; letter-spacing: -0.015em; margin: 18px 0 30px;
 }
-.lpp-hero h1 em { display: block; font-style: italic; color: var(--rosa-deep); }
+/* Cada parte del título sube desde detrás de su propia línea al abrir la página */
+.lpp-mascara { display: block; overflow: hidden; padding: 0 0.12em 0.14em 0; margin-bottom: -0.14em; }
+.lpp-mascara > span { display: block; }
+.lpp-hero h1 em { font-style: italic; color: var(--rosa-deep); }
 .lpp-lead { font-weight: 300; font-size: 1.06rem !important; max-width: 46ch; margin-bottom: 36px !important; }
 .lpp-nota { margin-top: 14px !important; font-size: 0.85rem !important; color: var(--texto-soft) !important; }
-.lpp-hero-foto { position: relative; overflow: hidden; background: var(--rosa-soft); }
-.lpp-hero-foto img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
-  display: block; animation: lpp-asentar 2.2s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+.lpp-hero-visual { position: relative; justify-self: end; width: min(100%, 430px); aspect-ratio: 4 / 5; }
+.lpp-capa-fondo { position: absolute; inset: 16% -12% -9% 24%; background: color-mix(in srgb, var(--rosa-soft) 55%, var(--crema-pure)); }
+html[data-theme="dark"] .lpp-capa-fondo { background: color-mix(in srgb, var(--rosa-deep) 16%, var(--crema-pure)); }
+.lpp-capa-marco { position: absolute; inset: -26px 26px 26px -26px; border: 1px solid var(--rosa-deep); opacity: 0.6; }
+.lpp-hero-foto {
+  position: absolute; inset: 0; overflow: hidden; background: var(--rosa-soft);
+  box-shadow: 0 40px 70px -40px rgba(42, 31, 34, 0.45);
 }
-@keyframes lpp-asentar { from { transform: scale(1.08); } to { transform: scale(1); } }
+.lpp-hero-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; display: block; }
 
 /* Franja de datos clave */
 .lpp-datos { padding: 0; }
@@ -3191,10 +3196,10 @@ html[data-theme="dark"] .lpp-banda { background: #120D0E; }
 .lpp-faq summary:focus-visible { outline: 2px solid var(--rosa-deep); outline-offset: 4px; }
 .lpp-faq details p { padding: 0 48px 28px 0; white-space: pre-line; }
 
-/* Cierre sobre la foto */
+/* Cierre: franja oscura con un brillo rosa arriba (sin foto: en pantallas anchas el ojo quedaba gigante) */
 .lpp-final {
   padding: 150px 0; text-align: center; color: #F7EFEA;
-  background: linear-gradient(rgba(42, 31, 34, 0.74), rgba(42, 31, 34, 0.82)), var(--lpp-fondo, none) center 40% / cover no-repeat, var(--lpp-tinta);
+  background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(198, 138, 149, 0.28), transparent 70%), var(--lpp-tinta);
 }
 .lpp-final h2 { color: #F7EFEA; font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
 .lpp-final p { color: #E2D3CE; max-width: 52ch; margin: 0 auto 36px; }
@@ -3207,15 +3212,53 @@ html[data-theme="dark"] .lpp-banda { background: #120D0E; }
 .lpp-pie p { font-size: 0.92rem; margin-top: 8px; }
 .lpp-pie a { color: var(--rosa-deep); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Al bajar, la foto de portada se mueve un poco más lento que la página (solo navegadores que lo soportan) */
-@supports (animation-timeline: scroll()) {
+/* Movimiento (nada si la persona pidió reducir el movimiento en su equipo).
+   Al abrir: el título sube línea por línea, luego el texto, y la foto se descubre de abajo hacia arriba. */
+@media (prefers-reduced-motion: no-preference) {
+  .lpp-mascara > span { animation: lpp-subir-linea 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .lpp-hero h1 em.lpp-mascara > span { animation-delay: 0.12s; }
+  .lpp-entra { animation: lpp-aparecer 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .lpp-lead.lpp-entra { animation-delay: 0.35s; }
+  .lpp-acciones.lpp-entra { animation-delay: 0.45s; }
+  .lpp-nota.lpp-entra { animation-delay: 0.55s; }
+  .lpp-hero-foto { animation: lpp-descubrir 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both; }
+  .lpp-hero-foto img { animation: lpp-asentar 2s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both; }
+  .lpp-capa-fondo, .lpp-capa-marco { animation: lpp-aparecer-capa 1.2s ease 0.8s both; }
+}
+@keyframes lpp-subir-linea { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes lpp-aparecer { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes lpp-descubrir { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lpp-asentar { from { scale: 1.25; } to { scale: 1.1; } }
+@keyframes lpp-aparecer-capa { from { opacity: 0; } }
+
+/* Al bajar (navegadores que lo soportan): profundidad en la portada y cada bloque aparece al llegar a él.
+   Las capas de atrás van más lento que la foto, el texto un poco más rápido y la foto se desliza en su marco. */
+@supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .lpp-hero-foto img { animation: lpp-asentar 2.2s cubic-bezier(0.2, 0.7, 0.1, 1) both, lpp-paralaje linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .lpp-capa-fondo { animation: lpp-aparecer-capa 1.2s ease 0.8s both, lpp-capa-lejos linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .lpp-capa-marco { animation: lpp-aparecer-capa 1.2s ease 0.8s both, lpp-capa-media linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .lpp-hero-foto img { animation: lpp-asentar 2s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both, lpp-dentro linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    .lpp-hero-texto { animation: lpp-texto-adelante linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+
+    .lpp-seccion h2, .lpp-banda h2, .lpp-final h2, .lpp-grande, .lpp-sesion .lpp-dos > div > p, .lpp-pasos li,
+    .lpp-parati li, .lpp-citas figure, .lpp-vs-fila, .lpp-vs-nota, .lpp-comunas, .lpp-faq details {
+      animation: lpp-revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    /* Lo que está en una misma fila empieza un poco desfasado; todo queda completo apenas se ve entero */
+    .lpp-parati li:nth-child(2), .lpp-citas figure:nth-child(2) { animation-range: entry 20% entry 100%; }
+    .lpp-parati li:nth-child(3), .lpp-citas figure:nth-child(3) { animation-range: entry 40% entry 100%; }
+
+    /* Las franjas oscuras llegan como una tarjeta redondeada que se abre hasta el borde */
+    .lpp-banda, .lpp-final { animation: lpp-abrir linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }
-@keyframes lpp-paralaje { to { translate: 0 12%; } }
+@keyframes lpp-capa-lejos { to { translate: 0 90px; } }
+@keyframes lpp-capa-media { to { translate: 0 45px; } }
+@keyframes lpp-dentro { to { translate: 0 4%; } }
+@keyframes lpp-texto-adelante { to { translate: 0 -60px; } }
+@keyframes lpp-revelar { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: none; } }
+@keyframes lpp-abrir { from { clip-path: inset(0 3% round 24px); } to { clip-path: inset(0 0 round 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .lpp-hero-foto img { animation: none; }
   .lpp-faq summary::after { transition: none; }
 }
 
@@ -3224,9 +3267,10 @@ html[data-theme="dark"] .lpp-banda { background: #120D0E; }
   .lpp-seccion, .lpp-banda { padding: 72px 0; }
   .lpp-sesion, .lpp-parati, .lpp-faq-seccion { padding-top: 0; }
   .lpp-dos { grid-template-columns: 1fr; gap: 20px; }
-  .lpp-hero { grid-template-columns: 1fr; min-height: 0; padding: 0; }
-  .lpp-hero-foto { order: -1; aspect-ratio: 13 / 10; }
-  .lpp-hero-texto { padding: 32px 4% 48px; }
+  .lpp-hero-grid { grid-template-columns: 1fr; min-height: 0; padding: 28px 0 56px; gap: 40px; }
+  .lpp-hero-visual { order: -1; justify-self: stretch; width: auto; aspect-ratio: 5 / 4; }
+  .lpp-capa-marco { inset: -12px 12px 12px -12px; }
+  .lpp-capa-fondo { inset: 22% -6% -8% 30%; }
   .lpp-hero h1 { font-size: clamp(2.7rem, 12vw, 3.4rem); margin: 10px 0 20px; }
   .lpp-lead { margin-bottom: 26px !important; }
   .lpp-acciones .lpp-boton { width: 100%; }

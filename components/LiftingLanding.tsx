@@ -54,7 +54,6 @@ export default async function LiftingLanding({ s, zonas = COMUNAS }: { s: Servic
   // La versión liviana de la foto solo vale mientras la foto del panel sea la misma.
   const opt = foto && s.fotoOptimizada?.origen === foto ? s.fotoOptimizada : null;
   const alt = `${s.nombre} a domicilio — Piel de Ángel`;
-  const fondoFinal = opt?.src ?? foto;
 
   const acciones = (texto: string) =>
     AGENDA_WEB_VISIBLE ? (
@@ -78,30 +77,37 @@ export default async function LiftingLanding({ s, zonas = COMUNAS }: { s: Servic
       <main className="lpp">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <section className={`lpp-hero${foto ? "" : " sin-foto"}`}>
-          <div className="lpp-hero-texto">
-            <span className="eyebrow">Estética a domicilio</span>
-            <h1>
-              {/* El espacio no se ve (el <em> va en otra línea), pero sin él Google lee "pestañasa domicilio". */}
-              {s.h1}{" "}
-              <em>{s.h1em}</em>
-            </h1>
-            <p className="lpp-lead">{s.lead}</p>
-            <div className="lpp-acciones">{acciones("Consulta precio y horarios")}</div>
-            {!AGENDA_WEB_VISIBLE && <p className="lpp-nota">Te respondemos por WhatsApp, sin compromiso.</p>}
-          </div>
-          {foto && (
-            <div className="lpp-hero-foto">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={opt?.src ?? foto}
-                srcSet={opt?.srcSet}
-                sizes={opt ? "(max-width: 860px) 100vw, 55vw" : undefined}
-                alt={alt}
-                fetchPriority="high"
-              />
+        <section className="lpp-hero">
+          <div className={`lpp-wrap lpp-hero-grid${foto ? "" : " sin-foto"}`}>
+            <div className="lpp-hero-texto">
+              <span className="eyebrow lpp-entra">Estética a domicilio</span>
+              <h1>
+                {/* El espacio no se ve (el <em> va en otra línea), pero sin él Google lee "pestañasa domicilio". */}
+                <span className="lpp-mascara"><span>{s.h1}</span></span>{" "}
+                <em className="lpp-mascara"><span>{s.h1em}</span></em>
+              </h1>
+              <p className="lpp-lead lpp-entra">{s.lead}</p>
+              <div className="lpp-acciones lpp-entra">{acciones("Consulta precio y horarios")}</div>
+              {!AGENDA_WEB_VISIBLE && <p className="lpp-nota lpp-entra">Te respondemos por WhatsApp, sin compromiso.</p>}
             </div>
-          )}
+            {foto && (
+              <div className="lpp-hero-visual">
+                {/* Dos capas detrás de la foto que se mueven a otra velocidad al bajar: dan la profundidad. */}
+                <span className="lpp-capa-fondo" aria-hidden="true" />
+                <span className="lpp-capa-marco" aria-hidden="true" />
+                <div className="lpp-hero-foto">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={opt?.src ?? foto}
+                    srcSet={opt?.srcSet}
+                    sizes={opt ? "(max-width: 860px) 92vw, 430px" : undefined}
+                    alt={alt}
+                    fetchPriority="high"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         </section>
 
         {s.datos && s.datos.length > 0 && (
@@ -253,10 +259,7 @@ export default async function LiftingLanding({ s, zonas = COMUNAS }: { s: Servic
           </div>
         </section>
 
-        <section
-          className="lpp-final"
-          style={fondoFinal ? ({ "--lpp-fondo": `url("${fondoFinal}")` } as React.CSSProperties) : undefined}
-        >
+        <section className="lpp-final">
           <div className="lpp-wrap">
             <h2>Reserva tu {s.nombre.toLowerCase()}</h2>
             <p>
