@@ -158,6 +158,11 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   Botón "Agregar el pack al carrito" = `addVarios()` de `store/cartStore.ts`. **Toda página fuera
   del inicio que venda debe montar `components/packs/CargarProductos`** con la lista completa: si
   no, el carrito usa los productos de ejemplo de `productsStore`.
+  Los packs se muestran en una fila horizontal que se desliza (`components/packs/CarruselPacks.tsx`,
+  pedido de Carlos: "horizontal con deslizamientos"). La portada de Navidad tiene nieve
+  (`components/navidad/Nieve.tsx`) y un árbol dibujado en SVG (`ArbolNavidad.tsx`) con la tarjeta
+  de despacho colgada de una rama; al bajar, las capas se mueven a distinta velocidad (CSS
+  `animation-timeline`, solo donde el navegador lo soporta y sin "reducir movimiento").
 
 ## Tablas de la base de datos
 

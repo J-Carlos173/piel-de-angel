@@ -8,7 +8,10 @@ import Toast from "@/components/Toast";
 import RevealObserver from "@/components/RevealObserver";
 import ProductCard from "@/components/ProductCard";
 import PackCard from "@/components/packs/PackCard";
+import CarruselPacks from "@/components/packs/CarruselPacks";
 import CargarProductos from "@/components/packs/CargarProductos";
+import Nieve from "@/components/navidad/Nieve";
+import ArbolNavidad from "@/components/navidad/ArbolNavidad";
 import { REGALOS, AMIGO_SECRETO_MAX } from "@/data/rutinas";
 import { formatPrecio, precioFinal, WHATSAPP_NUMERO } from "@/data/productos";
 import { armarPack, type PackArmado } from "@/lib/packs";
@@ -111,6 +114,7 @@ export default async function RegalosNavidadPage() {
       <CargarProductos productos={productos} />
       <main className="nvd">
         <section className="nvd-hero">
+          <Nieve />
           <div className="container nvd-hero-grid">
             <div>
               <span className="eyebrow">Navidad en Piel de Ángel</span>
@@ -129,17 +133,20 @@ export default async function RegalosNavidadPage() {
               </div>
             </div>
 
-            <div className="nvd-tarjeta" role="note" aria-label="Despacho para Navidad">
-              <span className="nvd-tarjeta-hoyo" aria-hidden="true" />
-              <p className="nvd-tarjeta-para">Para que llegue antes del 25</p>
-              <p>
-                <strong>Santiago:</strong> despachamos los sábados. El último antes de Navidad es el{" "}
-                <strong>{sabado}</strong>.
-              </p>
-              <p>
-                <strong>Regiones:</strong> Blue Express o Starken tardan de 2 a 5 días hábiles. Compra con tiempo.
-              </p>
-              <a href="#envios">Ver costos de envío</a>
+            <div className="nvd-escena">
+              <ArbolNavidad className="nvd-arbol" />
+              <div className="nvd-tarjeta" role="note" aria-label="Despacho para Navidad">
+                <span className="nvd-tarjeta-hoyo" aria-hidden="true" />
+                <p className="nvd-tarjeta-para">Para que llegue antes del 25</p>
+                <p>
+                  <strong>Santiago:</strong> despachamos los sábados. El último antes de Navidad es el{" "}
+                  <strong>{sabado}</strong>.
+                </p>
+                <p>
+                  <strong>Regiones:</strong> Blue Express o Starken tardan de 2 a 5 días hábiles. Compra con tiempo.
+                </p>
+                <a href="#envios">Ver costos de envío</a>
+              </div>
             </div>
           </div>
         </section>
@@ -151,11 +158,11 @@ export default async function RegalosNavidadPage() {
               Cada pack trae productos que se complementan. El precio es la suma de sus productos de hoy.
             </p>
             {packs.length > 0 ? (
-              <div className="packs-grid">
+              <CarruselPacks etiqueta="Packs para regalar">
                 {packs.map((p) => (
                   <PackCard key={p.slug} pack={p} tipo="regalo" />
                 ))}
-              </div>
+              </CarruselPacks>
             ) : (
               <p className="rut-vacio">
                 No pudimos cargar los productos en este momento. Escríbenos por <a href={WA_REGALO}>WhatsApp</a> y te

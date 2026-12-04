@@ -6,6 +6,7 @@ import WhatsappFloat from "@/components/WhatsappFloat";
 import CartDrawer from "@/components/CartDrawer";
 import Toast from "@/components/Toast";
 import PackCard from "@/components/packs/PackCard";
+import CarruselPacks from "@/components/packs/CarruselPacks";
 import CargarProductos from "@/components/packs/CargarProductos";
 import { PASOS, ORDEN_RUTINA, RUTINAS } from "@/data/rutinas";
 import { WHATSAPP_NUMERO } from "@/data/productos";
@@ -199,11 +200,11 @@ export default async function RutinaPage() {
                     </a>
                   ))}
                 </nav>
-                <div className="packs-grid">
+                <CarruselPacks etiqueta="Rutinas armadas">
                   {packs.map((p) => (
                     <PackCard key={p.slug} pack={p} tipo="rutina" />
                   ))}
-                </div>
+                </CarruselPacks>
               </>
             ) : (
               <p className="rut-vacio">

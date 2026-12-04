@@ -3430,7 +3430,6 @@ html[data-theme="dark"] .lpp-banda { background: #120D0E; }
 .rut-indice { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 36px; }
 .rut-vacio { padding: 30px; border-radius: 20px; background: var(--crema-pure); }
 .rut-vacio a, .nvd-ideas-wa a, .nvd-envios-wa a, .nvd-fin a { color: var(--rosa-deep); text-decoration: underline; }
-.packs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 28px; align-items: start; }
 .pack { background: var(--crema-pure); border: 1px solid var(--gris-suave); border-radius: 26px; padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 110px; }
 .pack:target { border-color: var(--rosa-deep); box-shadow: 0 0 0 3px rgba(198, 138, 149, 0.25); }
 .pack h3 { font-size: 1.45rem; margin: 0 0 6px; line-height: 1.25; }
@@ -3506,25 +3505,71 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
 
 /* Navidad */
 .nvd { padding-top: 104px; }
-.nvd-hero { background: var(--verde-deep); color: rgba(255, 255, 255, 0.85); padding: 90px 0 84px; margin: 0 2%; border-radius: 36px; position: relative; overflow: hidden; }
+.nvd-hero { background: var(--verde-deep); color: rgba(255, 255, 255, 0.85); padding: 90px 0 84px; margin: 0 max(2%, calc((100% - 1680px) / 2)); border-radius: 36px; position: relative; overflow: hidden; }
 .nvd-hero::after { content: ""; position: absolute; inset: auto -10% -60% auto; width: 60vw; height: 60vw; border-radius: 50%; background: radial-gradient(circle, rgba(216, 167, 177, 0.22), transparent 65%); pointer-events: none; }
-.nvd-hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: center; position: relative; z-index: 1; }
+.nvd-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
 .nvd-hero .eyebrow { color: var(--rosa-soft); }
 .nvd-hero h1 { color: #FBFAF8; font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.08; margin: 0 0 22px; max-width: 13ch; }
 .nvd-lead { font-size: 1.05rem; line-height: 1.8; max-width: 520px; margin: 0 0 32px; }
 .nvd-hero .btn-secondary.nvd-btn-claro { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
 .nvd-hero .btn-secondary.nvd-btn-claro:hover { background: #fff; color: var(--verde-deep); }
-.nvd-tarjeta { position: relative; background: #FBFAF8; color: #6E6765; border-radius: 22px 22px 22px 22px; padding: 46px 30px 28px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28); transform: rotate(-3deg); max-width: 380px; justify-self: center; }
-.nvd-tarjeta-hoyo { position: absolute; top: 16px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--verde-deep); box-shadow: inset 0 0 0 3px rgba(198, 138, 149, 0.5); }
-.nvd-tarjeta-hoyo::before { content: ""; position: absolute; bottom: 8px; left: 7px; width: 2px; height: 90px; background: var(--rosa); transform-origin: bottom; transform: rotate(14deg); }
-.nvd-tarjeta-para { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; color: #C68A95; margin: 0 0 14px; line-height: 1.2; }
-.nvd-tarjeta p { margin: 0 0 12px; line-height: 1.65; font-size: 0.92rem; }
+/* Escena: el árbol y, colgada de una rama, la tarjeta con las fechas de despacho */
+.nvd-escena { position: relative; width: 520px; height: 500px; justify-self: end; }
+.nvd-arbol { position: absolute; left: 0; top: 0; width: 300px; height: 380px; overflow: visible; }
+.nvd-tarjeta { position: absolute; left: 236px; top: 236px; width: 284px; background: #FBFAF8; color: #6E6765; border-radius: 20px; padding: 28px 26px 24px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3); transform: rotate(-3deg); transform-origin: 24px 24px; }
+.nvd-tarjeta-hoyo { position: absolute; top: 16px; left: 16px; width: 16px; height: 16px; border-radius: 50%; background: var(--verde-deep); box-shadow: inset 0 0 0 3px rgba(198, 138, 149, 0.55); }
+.nvd-tarjeta-hoyo::before { content: ""; position: absolute; bottom: 8px; left: 7px; width: 2px; height: 70px; border-radius: 2px; background: var(--rosa); transform-origin: bottom; transform: rotate(-28deg); }
+.nvd-tarjeta-para { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; color: #C68A95; margin: 0 0 14px; padding-left: 22px; line-height: 1.2; }
+.nvd-tarjeta p { margin: 0 0 12px; line-height: 1.65; font-size: 0.9rem; }
 .nvd-tarjeta strong { color: #3A3331; font-weight: 600; }
 .nvd-tarjeta a { display: inline-block; margin-top: 4px; font-size: 0.85rem; color: #C68A95; text-decoration: underline; }
+
+/* Nieve */
+.nvd-nieve { position: absolute; inset: 0 0 -160px 0; overflow: hidden; pointer-events: none; container-type: size; z-index: 0; }
+.copo { position: absolute; top: -30px; color: #FBFAF8; opacity: var(--o); }
+.copo-vaiven { display: block; }
+.copo i { display: block; border-radius: 50%; background: #FBFAF8; filter: blur(0.5px); }
+.copo svg { display: block; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .nvd-tarjeta { animation: nvd-colgar 1.4s cubic-bezier(0.34, 1.3, 0.64, 1) 0.2s both; transform-origin: 50% 0; }
+  .copo { animation: nvd-caer var(--caida) linear var(--espera) infinite; }
+  .copo-vaiven { animation: nvd-vaiven var(--vaiven) ease-in-out infinite alternate; }
+  .copo svg { animation: nvd-girar 14s linear infinite; }
+
+  .arbol-piso { transform-box: fill-box; transform-origin: 50% 100%; animation: nvd-crecer 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .arbol-piso-3 { animation-delay: 0.1s; }
+  .arbol-piso-2 { animation-delay: 0.28s; }
+  .arbol-piso-1 { animation-delay: 0.46s; }
+  .arbol-guirnalda { animation: nvd-aparecer 0.6s ease 0.8s both; }
+  .arbol-bola { transform-box: fill-box; transform-origin: center; animation: nvd-asomar 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.9s + var(--i) * 0.08s); }
+  .arbol-luz { animation: nvd-encender 0.3s ease both, nvd-titilar 2.6s ease-in-out infinite; animation-delay: calc(1.1s + var(--i) * 0.06s), calc(1.6s + var(--i) * 0.23s); }
+  .arbol-estrella { transform-box: fill-box; transform-origin: center; animation: nvd-asomar 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both, nvd-brillar 3s ease-in-out 1.5s infinite; }
+  .arbol-regalos { animation: nvd-subir 0.7s ease 0.2s both; }
+  .nvd-tarjeta { animation: nvd-colgar 1.3s cubic-bezier(0.34, 1.3, 0.64, 1) 1.2s both, nvd-mecer 5s ease-in-out 2.5s infinite alternate; }
 }
-@keyframes nvd-colgar { from { transform: rotate(6deg) translateY(-24px); opacity: 0; } to { transform: rotate(-3deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .copo { top: var(--y); }
+}
+@keyframes nvd-caer { from { transform: translateY(0); } to { transform: translateY(800px); transform: translateY(calc(100cqh + 60px)); } }
+@keyframes nvd-vaiven { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes nvd-girar { to { transform: rotate(360deg); } }
+@keyframes nvd-crecer { from { transform: scale(0.2, 0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes nvd-aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nvd-asomar { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes nvd-encender { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nvd-titilar { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes nvd-brillar { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(251, 250, 248, 0.5)); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 12px rgba(232, 198, 204, 0.95)); } }
+@keyframes nvd-subir { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes nvd-colgar { from { transform: rotate(16deg) translateY(-30px); opacity: 0; } to { transform: rotate(-3deg); opacity: 1; } }
+@keyframes nvd-mecer { from { transform: rotate(-3deg); } to { transform: rotate(1.5deg); } }
+
+/* Lazo sobre cada pack de regalo */
+.pack-regalo { position: relative; }
+.pack-lazo { position: absolute; top: -16px; right: 24px; width: 58px; height: 42px; filter: drop-shadow(0 4px 6px rgba(198, 138, 149, 0.35)); transform-origin: 50% 40%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pack-regalo:hover .pack-lazo { animation: nvd-lazo 0.6s ease; }
+}
+@keyframes nvd-lazo { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg) scale(1.06); } 65% { transform: rotate(6deg); } }
 .nvd-amigo { background: var(--crema-pure); padding: 90px 0; }
 .nvd-ideas { padding: 90px 0; }
 .nvd-ideas-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
@@ -3546,6 +3591,15 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
 @media (max-width: 1024px) {
   .nvd-ideas-lista { grid-template-columns: repeat(2, 1fr); }
 }
+/* Sin espacio para colgar la tarjeta de la rama: árbol arriba y tarjeta debajo */
+@media (max-width: 1199px) {
+  .nvd-escena { width: 100%; height: auto; display: flex; flex-direction: column; align-items: center; justify-self: center; }
+  .nvd-arbol { position: relative; width: 240px; height: 304px; }
+  .nvd-tarjeta { position: relative; left: auto; top: auto; width: min(100%, 330px); margin-top: 6px; transform-origin: 50% 0; }
+  .nvd-tarjeta-hoyo { left: 50%; margin-left: -8px; }
+  .nvd-tarjeta-hoyo::before { display: none; }
+  .nvd-tarjeta-para { padding-left: 0; padding-top: 14px; text-align: center; }
+}
 @media (max-width: 860px) {
   .rut-hero { padding: 120px 0 56px; }
   .rut-hero-grid, .nvd-hero-grid, .rut-final-grid, .nvd-envios-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -3555,7 +3609,9 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
   .rut-ayuda { position: static; }
   .nvd { padding-top: 92px; }
   .nvd-hero { padding: 56px 0 60px; margin: 0 10px; border-radius: 26px; }
-  .nvd-tarjeta { margin-top: 30px; }
+  .nvd-escena { margin-top: 10px; }
+  .nvd-arbol { width: 200px; height: 253px; }
+  .copo:nth-child(n+25) { display: none; }
   .lp-actions .pack-boton { width: 100%; justify-content: center; }
 }
 @media (max-width: 560px) {
@@ -3572,3 +3628,90 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
   .nvd-ideas-lista p { font-size: 0.82rem; }
   .tienda-guia a { width: 100%; border-radius: 18px; }
 }
+
+/* ===== Packs en fila horizontal (se desliza) ===== */
+/* --borde = espacio entre el borde de la pantalla y el contenido (.container: 92% hasta 1240 px) */
+.carrusel { position: relative; --borde: max(4vw, calc(50vw - 620px)); }
+.carrusel-fila { display: flex; align-items: flex-start; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--borde)); padding: 28px var(--borde) 40px; scroll-padding-inline: var(--borde); }
+.carrusel-fila::-webkit-scrollbar { display: none; }
+.carrusel-fila:focus-visible { outline: 3px solid var(--rosa); outline-offset: -3px; }
+.carrusel-fila > .pack { flex: 0 0 clamp(286px, 84vw, 392px); scroll-snap-align: start; box-shadow: 0 22px 50px rgba(110, 103, 101, 0.12); }
+[data-theme="dark"] .carrusel-fila > .pack { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4); }
+.carrusel-controles { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.carrusel-barra { position: relative; flex: 1; max-width: 460px; height: 3px; border-radius: 3px; background: var(--gris-suave); overflow: hidden; }
+.carrusel-barra span { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--rosa-deep); }
+.carrusel-pista { display: none; margin: 0 auto 0 0; font-size: 0.8rem; color: var(--texto-soft); align-items: center; gap: 8px; }
+.carrusel-pista i { color: var(--rosa-deep); }
+.carrusel-barra + .carrusel-pista + .carrusel-flecha { margin-left: auto; }
+.carrusel-flecha { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gris-suave); background: var(--crema-pure); color: var(--negro-soft); display: grid; place-items: center; box-shadow: var(--sombra-suave); transition: var(--transicion); }
+.carrusel-flecha:hover:not(:disabled) { background: var(--rosa-deep); border-color: var(--rosa-deep); color: #fff; transform: translateY(-2px); }
+.carrusel-flecha:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+.carrusel-flecha:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+@media (max-width: 860px) {
+  .carrusel-fila { gap: 16px; padding-bottom: 30px; }
+  .carrusel-fila > .pack { flex-basis: 80vw; }
+  /* El índice de rutinas también se desliza, en una sola línea */
+  .rut-indice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -8px -4vw 26px; padding: 0 4vw 4px; }
+  .rut-indice::-webkit-scrollbar { display: none; }
+  .rut-indice .lp-chip { flex: 0 0 auto; }
+  .carrusel-controles { flex-wrap: wrap; row-gap: 14px; }
+  .carrusel-pista { display: inline-flex; }
+  .carrusel-barra { order: 3; flex-basis: 100%; max-width: none; }
+  .carrusel-flecha { width: 42px; height: 42px; }
+}
+
+/* Profundidad: las tarjetas que entran o salen por el borde se achican y se apagan */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .carrusel-fila > .pack {
+      animation: pack-entra linear, pack-sale linear;
+      animation-fill-mode: both, forwards;
+      animation-timeline: view(inline), view(inline);
+      animation-range: entry 0% entry 100%, exit 0% exit 100%;
+    }
+  }
+}
+@keyframes pack-entra { from { transform: scale(0.86) translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes pack-sale { from { transform: none; opacity: 1; } to { transform: scale(0.86) translateY(24px); opacity: 0.4; } }
+
+/* ===== Navidad: profundidad al bajar ===== */
+.nvd-regalos, .nvd-envios { position: relative; overflow: clip; }
+.nvd-regalos > .container, .nvd-envios > .container { position: relative; z-index: 1; }
+.nvd-regalos::before, .nvd-regalos::after, .nvd-envios::before { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+.nvd-regalos::before { width: 560px; height: 560px; left: -200px; top: 20px; background: radial-gradient(circle, rgba(216, 167, 177, 0.3), transparent 68%); }
+.nvd-regalos::after { width: 620px; height: 620px; right: -220px; bottom: -160px; background: radial-gradient(circle, rgba(127, 168, 130, 0.22), transparent 68%); }
+.nvd-envios::before { width: 520px; height: 520px; right: -160px; top: -120px; background: radial-gradient(circle, rgba(216, 167, 177, 0.22), transparent 68%); }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Portada en capas: la nieve sube rápido (adelante), el árbol un poco y el texto se aleja */
+    .nvd-nieve { animation: nvd-capa-nieve linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    .nvd-escena { animation: nvd-capa-escena linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    .nvd-hero-grid > div:first-child { animation: nvd-capa-texto linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
+    .nvd-hero::after { animation: nvd-capa-luz linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    /* Lo de abajo sube a su lugar al entrar en pantalla */
+    .nvd h2, .nvd .rut-orden-sub, .nvd-ideas-lista li, .nvd-envios-grid > div, .nvd-envios-wa, .nvd-ideas-wa {
+      animation: nvd-revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
+    }
+    .nvd-ideas-lista li:nth-child(2) { animation-range: entry 8% entry 83%; }
+    .nvd-ideas-lista li:nth-child(3) { animation-range: entry 16% entry 91%; }
+    .nvd-ideas-lista li:nth-child(4) { animation-range: entry 24% entry 99%; }
+    /* Las luces de fondo se mueven más lento que el contenido */
+    .nvd-regalos::before, .nvd-regalos::after, .nvd-envios::before { animation: nvd-fondo linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes nvd-capa-nieve { to { transform: translateY(-150px); } }
+@keyframes nvd-capa-escena { to { transform: translateY(-60px); } }
+@keyframes nvd-capa-texto { to { transform: translateY(70px) scale(0.97); opacity: 0.45; } }
+@keyframes nvd-capa-luz { to { transform: translate(-80px, -120px) scale(1.15); } }
+@keyframes nvd-revelar { from { transform: translateY(44px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes nvd-fondo { from { transform: translateY(120px); } to { transform: translateY(-120px); } }
+
+/* Amigo secreto en celular: también se desliza */
+@media (max-width: 860px) {
+  .nvd-amigo .productos-grid.compact { --borde: 4vw; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px; margin: 0 calc(-1 * var(--borde)); padding: 6px var(--borde) 24px; scroll-padding-inline: var(--borde); }
+  .nvd-amigo .productos-grid.compact::-webkit-scrollbar { display: none; }
+  .nvd-amigo .productos-grid.compact .producto-card { flex: 0 0 44%; scroll-snap-align: start; opacity: 1; transform: none; }
+  .nvd-amigo .productos-grid.compact .producto-img { height: auto; aspect-ratio: 1 / 1; }
+}
+

@@ -16,6 +16,17 @@ export default function PackCard({ pack, tipo }: { pack: PackArmado; tipo: "ruti
 
   return (
     <article className={`pack pack-${tipo}`} id={pack.slug}>
+      {tipo === "regalo" && (
+        <svg className="pack-lazo" viewBox="0 0 60 44" aria-hidden="true" focusable="false">
+          <path d="M28 20 L19 42 L25 38.5 L28.5 44 L31 21 Z" fill="#B57885" />
+          <path d="M32 20 L41 42 L35 38.5 L31.5 44 L29 21 Z" fill="#B57885" />
+          <path d="M30 18 C 18 1, 1 6, 7 18 C 11 26, 23 23, 30 18 Z" fill="#C68A95" />
+          <path d="M30 18 C 42 1, 59 6, 53 18 C 49 26, 37 23, 30 18 Z" fill="#C68A95" />
+          <path d="M30 18 C 21 8, 11 9, 12 16" fill="none" stroke="#E8C6CC" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M30 18 C 39 8, 49 9, 48 16" fill="none" stroke="#E8C6CC" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="30" cy="19" r="5.5" fill="#D8A7B1" />
+        </svg>
+      )}
       <div className="pack-cabeza">
         <h3>{pack.nombre}</h3>
         <p className="pack-para">{pack.para}</p>
