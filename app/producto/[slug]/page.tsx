@@ -9,6 +9,11 @@ import Toast from "@/components/Toast";
 import { getPublishedProducts, type Product } from "@/lib/products-db";
 import { formatPrecio, precioFinal, WHATSAPP_NUMERO } from "@/data/productos";
 import { idPrefijoDeSlug, slugProducto } from "@/lib/slug";
+import { mapProduct } from "@/lib/medusa";
+import { pasoDeProducto, RUTINAS, REGALOS } from "@/data/rutinas";
+import { packsConProducto } from "@/lib/packs";
+import { navidadActiva } from "@/lib/navidad";
+import EnTuRutina from "@/components/packs/EnTuRutina";
 
 // Siempre al día: precio, oferta y stock salen de la base cada vez.
 export const dynamic = "force-dynamic";
@@ -81,6 +86,14 @@ export default async function ProductoPage({ params }: { params: Promise<{ slug:
   const marca = marcaDe(p.title);
   const wa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(`Hola, me interesa "${p.title}". ¿Me puedes dar más información?`)}`;
   const relacionados = todos.filter((x) => x.id !== p.id && x.categoria === p.categoria).slice(0, 6);
+
+  // Asesoría: en qué paso de la rutina va y en qué packs viene hoy.
+  const paso = pasoDeProducto(p.title, p.categoria ?? "");
+  const lista = todos.map(mapProduct);
+  const enPacks = [
+    ...packsConProducto(RUTINAS, lista, p.id).map((k) => ({ ...k, href: `/rutina-skincare-coreana#${k.slug}` })),
+    ...(navidadActiva() ? packsConProducto(REGALOS, lista, p.id).map((k) => ({ ...k, href: `/regalos-navidad#${k.slug}` })) : []),
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -157,6 +170,29 @@ export default async function ProductoPage({ params }: { params: Promise<{ slug:
               </div>
             )}
           </div>
+
+          {(paso || enPacks.length > 0) && (
+            <div className="lp-body pp-rutina">
+              {paso && (
+                <>
+                  <h2>En tu rutina</h2>
+                  <EnTuRutina paso={paso} />
+                </>
+              )}
+              {enPacks.length > 0 && (
+                <>
+                  <h2>Viene en {enPacks.length === 1 ? "este pack" : "estos packs"}</h2>
+                  <div className="lp-chips">
+                    {enPacks.map((k) => (
+                      <Link key={k.slug} href={k.href} className="lp-chip lp-chip-link">
+                        {k.nombre} <span className="pp-pack-total">{formatPrecio(k.total)}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
 
           {relacionados.length > 0 && (
             <div className="lp-body">

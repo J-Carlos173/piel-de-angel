@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { Producto, formatPrecio, precioFinal, WHATSAPP_NUMERO } from "@/data/productos";
 import { useCartStore } from "@/store/cartStore";
 import { slugProducto } from "@/lib/slug";
+import { PASOS, ORDEN_RUTINA, pasoDeProducto } from "@/data/rutinas";
+import EnTuRutina from "@/components/packs/EnTuRutina";
 
 function stockLabel(stock: number): string {
   if (stock <= 0) return "Agotado";
@@ -14,6 +16,7 @@ function stockLabel(stock: number): string {
 
 function ProductModal({ p, onClose }: { p: Producto; onClose: () => void }) {
   const add = useCartStore((s) => s.add);
+  const paso = pasoDeProducto(p.nombre, p.categoria);
   const agotado = p.stock <= 0;
   const stockBajo = p.stock > 0 && p.stock <= 3;
   const stockClass = agotado ? "agotado" : stockBajo ? "bajo" : "";
@@ -86,6 +89,7 @@ function ProductModal({ p, onClose }: { p: Producto; onClose: () => void }) {
               <><i className="fa-solid fa-plus" /> Agregar al carrito</>
             )}
           </button>
+          {paso && <EnTuRutina paso={paso} compacto />}
 
           <a
             className="producto-modal-wa"
@@ -107,6 +111,8 @@ function ProductModal({ p, onClose }: { p: Producto; onClose: () => void }) {
 
 export default function ProductCard({ p }: { p: Producto }) {
   const add = useCartStore((s) => s.add);
+  const paso = pasoDeProducto(p.nombre, p.categoria);
+  const infoPaso = paso ? PASOS[paso] : null;
   const [modalOpen, setModalOpen] = useState(false);
   const agotado = p.stock <= 0;
   const stockBajo = p.stock > 0 && p.stock <= 3;
@@ -137,6 +143,23 @@ export default function ProductCard({ p }: { p: Producto }) {
         <div className="producto-content">
           <div className="producto-categoria">{p.categoria}</div>
           <h3>{p.nombre}</h3>
+          {infoPaso && (
+            <span className="producto-paso" title={infoPaso.cuando}>
+              {infoPaso.numero ? (
+                <>
+                  <b>{infoPaso.numero}</b> Paso {infoPaso.numero} de {ORDEN_RUTINA.length}
+                </>
+              ) : paso === "set" ? (
+                <>
+                  <b><i className="fa-solid fa-layer-group" aria-hidden="true" /></b> Set de rutina
+                </>
+              ) : (
+                <>
+                  <b>+</b> Extra de la rutina
+                </>
+              )}
+            </span>
+          )}
 
           {enOferta && (
             <span className="producto-badge-oferta">Ahorra {ahorroPct}%</span>

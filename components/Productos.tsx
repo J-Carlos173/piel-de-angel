@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { fetchProductos } from "@/lib/medusa";
 import { useProductsStore } from "@/store/productsStore";
 import ProductCard from "./ProductCard";
 import { useReveal } from "@/hooks/useReveal";
 import type { Producto } from "@/data/productos";
+import { navidadActiva } from "@/lib/navidad";
 
 type GridSize = "compact" | "mini";
 
@@ -64,6 +66,23 @@ export default function Productos({ inicial = SIN_PRODUCTOS }: { inicial?: Produ
             {texto.titleLine1} <em>{texto.titleItalic}</em>
           </h2>
           <p className="section-subtitle">{texto.subtitle}</p>
+        </div>
+
+        <div className="tienda-guia reveal">
+          <Link href="/rutina-skincare-coreana">
+            <i className="fa-solid fa-list-ol" aria-hidden="true" />
+            <span>
+              <strong>¿No sabes en qué orden se usan?</strong> Mira las rutinas paso a paso
+            </span>
+          </Link>
+          {navidadActiva() && (
+            <Link href="/regalos-navidad" className="tienda-guia-navidad">
+              <i className="fa-solid fa-gift" aria-hidden="true" />
+              <span>
+                <strong>Regalos de Navidad</strong> Packs listos y amigo secreto
+              </span>
+            </Link>
+          )}
         </div>
 
         <div className="productos-toolbar reveal">

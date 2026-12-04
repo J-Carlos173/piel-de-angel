@@ -145,6 +145,19 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   cada visita, no vuelve en la visita si la cierran con la ×, espera a que se responda el aviso de
   cookies y no aparece en `/admin`. Sus clics se cuentan como `burbuja` (en el panel: "mensaje
   junto al botón verde"). Las frases están en `mensajePara()`.
+- **Asesoría de compra, packs y Navidad** (desde 2026-12-04): `data/rutinas.ts` tiene el orden de
+  la rutina (7 pasos + extras), `pasoDeProducto()` (deduce el paso por nombre/categoría, también
+  para productos nuevos) y los packs `RUTINAS` y `REGALOS`, cada paso con ids de productos en orden
+  de preferencia: `lib/packs.ts` usa el primero publicado y con stock, y oculta el pack si quedan
+  menos de 2 disponibles. **Los packs no tienen precio propio ni descuento**: cuestan la suma de sus
+  productos (un descuento de pack lo decide Tere y habría que tocar el checkout). Si Tere borra un
+  producto o cambia su id, actualizar `P` en `data/rutinas.ts`. Páginas: `/rutina-skincare-coreana`
+  y `/regalos-navidad` (se apaga sola tras `NAVIDAD_FIN` en `lib/navidad.ts`: noindex, fuera del
+  sitemap y sin el enlace "Regalos" del menú; para otro año, cambiar la fecha). En la tienda, cada
+  tarjeta dice "Paso N de 7" y la ventana del producto y su página explican antes/después.
+  Botón "Agregar el pack al carrito" = `addVarios()` de `store/cartStore.ts`. **Toda página fuera
+  del inicio que venda debe montar `components/packs/CargarProductos`** con la lista completa: si
+  no, el carrito usa los productos de ejemplo de `productsStore`.
 
 ## Tablas de la base de datos
 

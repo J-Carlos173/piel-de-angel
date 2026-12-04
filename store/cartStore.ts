@@ -18,6 +18,8 @@ interface CartStore {
   open: () => void;
   close: () => void;
   add: (id: string) => void;
+  /** Agrega un pack: una unidad de cada producto con stock, con un solo aviso. */
+  addVarios: (ids: string[], nombre: string) => void;
   remove: (id: string) => void;
   updateQty: (id: string, delta: number) => void;
   checkout: () => void;
@@ -64,6 +66,31 @@ export const useCartStore = create<CartStore>()(
           });
         }
         setTimeout(() => set({ toast: null }), 2800);
+      },
+
+      addVarios: (ids, nombre) => {
+        let items = [...get().items];
+        let agregados = 0;
+        for (const id of ids) {
+          const prod = getProducts().find((p) => p.id === id);
+          if (!prod || prod.stock <= 0) continue;
+          const existing = items.find((i) => i.id === id);
+          if (existing) {
+            if (existing.qty >= prod.stock) continue;
+            items = items.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i));
+          } else {
+            items = [...items, { id, qty: 1 }];
+          }
+          agregados++;
+        }
+        set({
+          items,
+          isOpen: agregados > 0,
+          toast: agregados > 0
+            ? `${nombre}: ${agregados} ${agregados === 1 ? "producto agregado" : "productos agregados"}`
+            : "Esos productos ya están en tu carrito con todo el stock disponible",
+        });
+        setTimeout(() => set({ toast: null }), 3200);
       },
 
       remove: (id) => set({ items: get().items.filter((i) => i.id !== id) }),

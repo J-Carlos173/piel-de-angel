@@ -4,6 +4,7 @@ import { getPublishedProducts } from "@/lib/products-db";
 import { getPublishedServicios } from "@/lib/services-db";
 import { slugProducto } from "@/lib/slug";
 import { ciberdayActivo } from "@/lib/ciberday";
+import { navidadActiva } from "@/lib/navidad";
 
 const BASE = "https://www.pieldeangel.cl";
 
@@ -40,6 +41,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(ciberdayActivo()
       ? [{ url: `${BASE}/ciberday`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.9 }]
       : []),
+    ...(navidadActiva()
+      ? [{ url: `${BASE}/regalos-navidad`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.9 }]
+      : []),
+    { url: `${BASE}/rutina-skincare-coreana`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/consejos`,      lastModified: new Date(), changeFrequency: "monthly", priority: 0.7  },
     { url: `${BASE}/terminos`,      lastModified: new Date(), changeFrequency: "yearly",  priority: 0.3  },
     { url: `${BASE}/privacidad`,    lastModified: new Date(), changeFrequency: "yearly",  priority: 0.3  },

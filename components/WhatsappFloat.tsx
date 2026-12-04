@@ -41,6 +41,20 @@ function mensajePara(path: string, producto: string): Mensaje {
       texto: `Hola, ¿cuánto cuesta ${servicio} a domicilio y qué horas tienen disponibles?`,
     };
   }
+  if (path === "/regalos-navidad") {
+    return {
+      saludo: "Hola 👋 ¿Buscas un regalo? Cuéntanos para quién es y te ayudamos a elegir 🎁",
+      boton: "Sí, ayúdame",
+      texto: "Hola, quiero hacer un regalo de Navidad y necesito ayuda para elegir.",
+    };
+  }
+  if (path === "/rutina-skincare-coreana") {
+    return {
+      saludo: "Hola 👋 ¿No sabes cuál es tu tipo de piel? Te ayudamos a armar tu rutina.",
+      boton: "Sí, ayúdame",
+      texto: "Hola, quiero armar mi rutina de skincare y no sé qué productos me sirven para mi tipo de piel.",
+    };
+  }
   if (path.startsWith("/producto/")) {
     return {
       saludo: "Hola 👋 ¿Tienes dudas con este producto? Te ayudamos a ver si es para tu tipo de piel.",

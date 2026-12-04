@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCartStore } from "@/store/cartStore";
 import { useThemeStore } from "@/store/themeStore";
+import { navidadActiva } from "@/lib/navidad";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -39,6 +41,13 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          {navidadActiva() && (
+            <li>
+              <Link href="/regalos-navidad" onClick={closeMenu} className="nav-navidad" style={{ textTransform: "capitalize" }}>
+                Regalos
+              </Link>
+            </li>
+          )}
 
           {/* Extras visibles solo en el menú móvil */}
           <li className="mobile-menu-extras">
