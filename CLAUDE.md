@@ -117,6 +117,12 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   servicio y en su FAQ/JSON-LD. Se edita en un solo lugar (`/admin/servicios/paginas`) y se
   refleja en todos.
 
+- **Contador propio de visitas y clics en WhatsApp** (`PageTracker`, `ClickTracker`, `/api/track*`):
+  no cuenta robots ni navegadores automáticos (`lib/no-contar.ts`, la misma regla que Fibras) ni
+  un navegador marcado con `?no_contar=1` (queda guardado en ese navegador; `?no_contar=0` lo
+  desmarca). **Al revisar el sitio en vivo con Playwright, entrar siempre con `?no_contar=1`**: el
+  Chrome de Playwright no se declara automático y, si no, suma visitas falsas a las cifras de Tere.
+
 ## Tablas de la base de datos
 
 `settings` (key/value genérico), `products`, `servicios`, `orders`, `promo_codes`,

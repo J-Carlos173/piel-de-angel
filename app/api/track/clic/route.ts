@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { ROBOT_SERVIDOR } from "@/lib/no-contar";
 
 // Contador de clics en el botón de WhatsApp. Sin cookies, sin IP ni datos de la persona:
 // solo suma 1 al par (página desde la que se hizo clic, qué botón) del día.
 const ORIGENES = ["flotante", "pie", "contenido"];
 
 export async function POST(req: NextRequest) {
+  // Robots y scripts que llaman directo al contador no suman.
+  if (ROBOT_SERVIDOR.test(req.headers.get("user-agent") ?? "")) return NextResponse.json({ ok: false });
   try {
     const { path, origen } = await req.json();
     if (typeof path !== "string" || !/^\/[A-Za-z0-9\-_/]{0,150}$/.test(path)) {

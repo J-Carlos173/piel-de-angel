@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { ROBOT_SERVIDOR } from "@/lib/no-contar";
 
 export async function POST(req: NextRequest) {
+  // Robots y scripts que llaman directo al contador no suman.
+  if (ROBOT_SERVIDOR.test(req.headers.get("user-agent") ?? "")) return NextResponse.json({ ok: false });
   try {
     const { path } = await req.json();
     if (!path || typeof path !== "string") return NextResponse.json({ ok: false });
