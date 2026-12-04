@@ -163,6 +163,10 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   (`components/navidad/Nieve.tsx`) y un árbol dibujado en SVG (`ArbolNavidad.tsx`) con la tarjeta
   de despacho colgada de una rama; al bajar, las capas se mueven a distinta velocidad (CSS
   `animation-timeline`, solo donde el navegador lo soporta y sin "reducir movimiento").
+  La portada de la rutina tiene un estante con los 7 productos dibujados como personajes con
+  carita (`components/rutina/Botellas.tsx`: `EstanteRutina` y `Botella` suelta); en la lista de
+  pasos, la línea se llena al bajar, cada número se prende al llegar a la mitad de la pantalla y
+  aparece su frasco al lado. En celular el estante va arriba del título.
 
 ## Tablas de la base de datos
 

@@ -3375,11 +3375,12 @@ html[data-theme="dark"] .lpp-banda { background: #120D0E; }
 .rut-orden-sub { max-width: 640px; color: var(--texto-soft); line-height: 1.75; margin: 0 0 34px; }
 
 /* Portada de la rutina, con la "regla fácil" dibujada: gotas de lo más líquido a lo más espeso */
-.rut-hero { padding: 150px 0 80px; }
-.rut-hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: center; }
+.rut-hero { position: relative; overflow: clip; padding: 140px 0 80px; }
+.rut-hero > .container { position: relative; z-index: 1; }
+.rut-hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center; }
 .rut-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.1; margin: 0 0 22px; max-width: 14ch; }
 .rut-lead { font-size: 1.05rem; line-height: 1.8; max-width: 540px; margin: 0 0 30px; }
-.rut-regla { background: var(--crema-pure); border: 1px solid var(--gris-suave); border-radius: 28px; padding: 34px 30px 28px; box-shadow: var(--sombra-suave); }
+.rut-regla { position: relative; z-index: 1; width: min(100%, 440px); margin: 18px auto 0; background: var(--crema-pure); border: 1px solid var(--gris-suave); border-radius: 26px; padding: 26px 28px 24px; box-shadow: var(--sombra-suave); }
 .rut-gotas { display: flex; align-items: flex-end; justify-content: space-between; height: 46px; }
 .rut-gotas i { display: block; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; background: var(--rosa-deep); }
 .rut-gotas i:nth-child(1) { width: 12px; height: 14px; opacity: 0.22; }
@@ -3403,12 +3404,56 @@ html[data-theme="dark"] .lpp-banda { background: #120D0E; }
 }
 @keyframes rut-gota { from { transform: scale(0); } to { transform: scale(1); } }
 
+/* El estante: los 7 frascos entran uno por uno, se mecen, pestañean y cuelgan su número */
+.rut-hero::before, .rut-hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+.rut-hero::before { width: 700px; height: 700px; right: calc(50% - 880px); top: 0; background: radial-gradient(circle, rgba(216, 167, 177, 0.3), transparent 68%); }
+.rut-hero::after { width: 540px; height: 540px; left: calc(50% - 1000px); bottom: -280px; background: radial-gradient(circle, rgba(127, 168, 130, 0.18), transparent 68%); }
+.rut-escena { position: relative; }
+.rut-estante { display: block; width: 100%; height: auto; overflow: visible; }
+[data-theme="dark"] .rut-tabla { fill: #4A3F3B; }
+[data-theme="dark"] .rut-tabla-luz { fill: #5B4E49; }
+.bot, .bot-mece, .bot-ojos, .bot-tapa, .bot-sol, .bot-sombra, .bot-burbujas circle, .rut-etq, .rut-etq-mece, .rut-destello { transform-box: fill-box; }
+.bot, .bot-mece { transform-origin: 50% 100%; }
+.bot-ojos, .bot-sol, .bot-sombra, .bot-burbujas circle, .rut-destello { transform-origin: 50% 50%; }
+.bot-tapa { transform-origin: 0% 100%; }
+.rut-etq, .rut-etq-mece { transform-origin: 50% 0%; }
+.rut-etq text, .rut-num { font-variant-numeric: lining-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .bot { animation: rut-bot-entra 0.95s cubic-bezier(0.3, 0.6, 0.4, 1) both; animation-delay: calc(0.25s + var(--i) * 0.13s); }
+  .bot-sombra { animation: rut-sombra-entra 0.95s ease-out both; animation-delay: calc(0.25s + var(--i) * 0.13s); }
+  .rut-etq { animation: rut-etq-entra 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.8s + var(--i) * 0.13s); }
+  .rut-etq-mece { animation: rut-etq-mece 3.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.5s); }
+  .bot-mece { animation: rut-mece 3.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.45s); }
+  .bot-ojos { animation: rut-pestanear 5s infinite both; animation-delay: calc(1.6s + var(--i) * 0.7s); }
+  .bot-tapa { animation: rut-tapa 6s ease-in-out 2.4s infinite both; }
+  .bot-sol { animation: rut-sol 14s linear infinite; }
+  .bot-burbujas circle { animation: rut-burbuja 2.8s ease-in infinite both; animation-delay: calc(1.2s + var(--b) * 0.9s); }
+  .rut-destello { animation: rut-destello 2.6s ease-in-out infinite both; animation-delay: calc(var(--i) * 0.65s); }
+}
+@keyframes rut-bot-entra {
+  0% { transform: translateY(-80px); opacity: 0; }
+  45% { transform: none; opacity: 1; }
+  60% { transform: scale(1.08, 0.9); }
+  78% { transform: translateY(-8px) scale(0.97, 1.04); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes rut-sombra-entra { 0%, 35% { transform: scale(0.2); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+@keyframes rut-etq-entra { from { transform: scale(0) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rut-etq-mece { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes rut-mece { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+@keyframes rut-pestanear { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(0.1); } }
+@keyframes rut-tapa { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(-7px) rotate(-8deg); } 86% { transform: translateY(-2px) rotate(-2deg); } 92% { transform: none; } }
+@keyframes rut-sol { to { transform: rotate(360deg); } }
+@keyframes rut-burbuja { 0% { transform: translateY(14px) scale(0.4); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-24px) scale(1.1); opacity: 0; } }
+@keyframes rut-destello { 0%, 100% { transform: scale(0.4); opacity: 0.25; } 50% { transform: scale(1); opacity: 1; } }
+
 /* Los 7 pasos */
 .rut-orden { background: var(--crema-pure); padding: 90px 0; }
 .rut-orden .container { max-width: 880px; }
 .rut-pasos { list-style: none; margin: 0; padding: 0; position: relative; }
 .rut-pasos::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: linear-gradient(var(--rosa-soft), var(--rosa-deep) 85%, var(--verde-botanico)); }
-.rut-pasos li { display: grid; grid-template-columns: 56px 1fr; gap: 26px; padding: 0 0 34px; position: relative; }
+.rut-pasos li { display: grid; grid-template-columns: 56px 1fr 72px; gap: 26px; padding: 0 0 34px; position: relative; }
+.rut-paso-bot { width: 72px; height: auto; align-self: center; overflow: visible; }
 .rut-pasos li:last-child { padding-bottom: 0; }
 .rut-num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--rosa-deep); background: var(--crema-pure); border: 2px solid var(--rosa-soft); position: relative; }
 .rut-pasos li:last-child .rut-num { border-color: var(--verde-botanico); color: var(--verde-botanico); }
@@ -3601,7 +3646,11 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
   .nvd-tarjeta-para { padding-left: 0; padding-top: 14px; text-align: center; }
 }
 @media (max-width: 860px) {
-  .rut-hero { padding: 120px 0 56px; }
+  .rut-hero { padding: 108px 0 56px; }
+  /* En celular el estante va arriba del título, para que se vea entrar a los frascos */
+  .rut-escena { display: contents; }
+  .rut-estante { order: -1; width: min(100%, 460px); margin: 0 auto -8px; }
+  .rut-regla { width: 100%; margin: 0; }
   .rut-hero-grid, .nvd-hero-grid, .rut-final-grid, .nvd-envios-grid { grid-template-columns: 1fr; gap: 36px; }
   .rut-hero h1, .nvd-hero h1 { max-width: none; }
   .rut-orden, .rut-packs, .nvd-regalos, .nvd-amigo, .nvd-ideas, .nvd-envios, .rut-final { padding: 64px 0; }
@@ -3616,7 +3665,8 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
 }
 @media (max-width: 560px) {
   .rut-pasos::before { left: 21px; }
-  .rut-pasos li { grid-template-columns: 44px 1fr; gap: 16px; }
+  .rut-pasos li { grid-template-columns: 44px 1fr 38px; gap: 14px; }
+  .rut-paso-bot { width: 38px; align-self: start; margin-top: 4px; }
   .rut-num { width: 44px; height: 44px; font-size: 1.15rem; }
   .rut-pasos h3 { margin-top: 8px; font-size: 1.15rem; }
   .pack { padding: 24px 20px 22px; border-radius: 22px; }
@@ -3715,3 +3765,55 @@ body:has(.producto-modal-overlay) .wa-burbuja { display: none; }
   .nvd-amigo .productos-grid.compact .producto-img { height: auto; aspect-ratio: 1 / 1; }
 }
 
+/* ===== Rutina: profundidad al bajar ===== */
+.rut-packs { position: relative; overflow: clip; }
+.rut-packs > .container { position: relative; z-index: 1; }
+.rut-packs::before, .rut-packs::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+.rut-packs::before { width: 560px; height: 560px; right: -200px; top: 10px; background: radial-gradient(circle, rgba(216, 167, 177, 0.28), transparent 68%); }
+.rut-packs::after { width: 620px; height: 620px; left: -240px; bottom: -180px; background: radial-gradient(circle, rgba(127, 168, 130, 0.2), transparent 68%); }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Portada en capas: la tarjeta de la regla va adelante, el estante al medio y el texto se aleja */
+    .rut-estante { animation: rut-capa-estante linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    .rut-regla { animation: rut-capa-regla linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    .rut-hero-grid > div:first-child { animation: nvd-capa-texto linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
+    .rut-hero::before { animation: nvd-capa-luz linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+  }
+}
+@keyframes rut-capa-estante { to { transform: translateY(-40px); } }
+@keyframes rut-capa-regla { to { transform: translateY(-95px); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* La línea de los pasos se va llenando al bajar, y cada número se prende al llegar a la mitad */
+    .rut-pasos { view-timeline: --pasos block; }
+    .rut-pasos::before { background: var(--gris-suave); }
+    .rut-pasos::after {
+      content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; z-index: 0; transform-origin: 50% 0%;
+      background: linear-gradient(var(--rosa-soft), var(--rosa-deep) 85%, var(--verde-botanico));
+      animation: rut-llenar linear both; animation-timeline: --pasos; animation-range: cover 50vh exit 50vh;
+    }
+    .rut-num { z-index: 1; animation: rut-prender linear both; animation-timeline: view(); animation-range: cover 42% cover 48%; }
+    .rut-pasos li:last-child .rut-num { animation-name: rut-prender-verde; }
+    .rut-pasos li > div { animation: rut-paso-entra linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .rut-paso-bot { animation: rut-bot-asoma linear both; animation-timeline: view(); animation-range: cover 28% cover 44%; }
+    /* Lo demás sube a su lugar al entrar en pantalla */
+    .rut-orden h2, .rut-packs h2, .rut .rut-orden-sub, .rut-extras, .rut-indice, .rut-final .lp-faq h2, .rut-final .lp-faq details, .rut-ayuda {
+      animation: nvd-revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
+    }
+    .rut-packs::before, .rut-packs::after { animation: nvd-fondo linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 560px) {
+    .rut-pasos::after { left: 21px; top: 22px; bottom: 22px; }
+  }
+}
+@keyframes rut-llenar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rut-prender { to { background: var(--rosa-deep); border-color: var(--rosa-deep); color: #fff; box-shadow: 0 0 0 7px rgba(198, 138, 149, 0.16); } }
+@keyframes rut-prender-verde { to { background: var(--verde-botanico); border-color: var(--verde-botanico); color: #fff; box-shadow: 0 0 0 7px rgba(91, 126, 100, 0.16); } }
+@keyframes rut-paso-entra { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rut-bot-asoma {
+  0% { transform: translateY(26px) scale(0.4); opacity: 0; }
+  65% { transform: translateY(-5px) scale(1.06); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}

@@ -8,6 +8,7 @@ import Toast from "@/components/Toast";
 import PackCard from "@/components/packs/PackCard";
 import CarruselPacks from "@/components/packs/CarruselPacks";
 import CargarProductos from "@/components/packs/CargarProductos";
+import EstanteRutina, { Botella } from "@/components/rutina/Botellas";
 import { PASOS, ORDEN_RUTINA, RUTINAS } from "@/data/rutinas";
 import { WHATSAPP_NUMERO } from "@/data/productos";
 import { armarPack, type PackArmado } from "@/lib/packs";
@@ -115,21 +116,24 @@ export default async function RutinaPage() {
                 </a>
               </div>
             </div>
-            <aside className="rut-regla" aria-label="La regla fácil">
-              <div className="rut-gotas" aria-hidden="true">
-                {ORDEN_RUTINA.map((id) => (
-                  <i key={id} />
-                ))}
-              </div>
-              <div className="rut-gotas-ejes" aria-hidden="true">
-                <span>líquido</span>
-                <span>espeso</span>
-              </div>
-              <p>
-                <strong>La regla fácil:</strong> de lo más líquido a lo más espeso. De noche terminas en la crema; de
-                mañana, en el protector solar.
-              </p>
-            </aside>
+            <div className="rut-escena">
+              <EstanteRutina className="rut-estante" />
+              <aside className="rut-regla" aria-label="La regla fácil">
+                <div className="rut-gotas" aria-hidden="true">
+                  {ORDEN_RUTINA.map((id) => (
+                    <i key={id} />
+                  ))}
+                </div>
+                <div className="rut-gotas-ejes" aria-hidden="true">
+                  <span>líquido</span>
+                  <span>espeso</span>
+                </div>
+                <p>
+                  <strong>La regla fácil:</strong> de lo más líquido a lo más espeso. De noche terminas en la crema; de
+                  mañana, en el protector solar.
+                </p>
+              </aside>
+            </div>
           </div>
         </section>
 
@@ -166,6 +170,7 @@ export default async function RutinaPage() {
                         {id === "contorno" && <em>Si tiene retinal, solo de noche</em>}
                       </p>
                     </div>
+                    <Botella paso={id} className="rut-paso-bot" />
                   </li>
                 );
               })}
