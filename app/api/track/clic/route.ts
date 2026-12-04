@@ -4,7 +4,7 @@ import { ROBOT_SERVIDOR } from "@/lib/no-contar";
 
 // Contador de clics en el botón de WhatsApp. Sin cookies, sin IP ni datos de la persona:
 // solo suma 1 al par (página desde la que se hizo clic, qué botón) del día.
-const ORIGENES = ["flotante", "pie", "contenido"];
+const ORIGENES = ["flotante", "burbuja", "pie", "contenido"];
 
 export async function POST(req: NextRequest) {
   // Robots y scripts que llaman directo al contador no suman.

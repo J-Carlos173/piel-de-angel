@@ -2042,6 +2042,56 @@ footer { background: var(--negro-soft); color: var(--gris-suave); padding: 80px 
 }
 .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; right: 80px; }
 
+/* Burbuja de mensaje sobre el botón de WhatsApp (components/WhatsappFloat.tsx) */
+.wa-burbuja {
+  position: fixed; right: 30px; bottom: 108px; z-index: 999;
+  width: min(300px, calc(100vw - 40px)); padding: 16px 16px 14px;
+  background: #fff; color: var(--negro-soft); border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 18px 50px rgba(42, 31, 34, 0.22), 0 2px 6px rgba(42, 31, 34, 0.06);
+  font-family: 'Montserrat', sans-serif; transform-origin: 100% 100%;
+  animation: wa-entrar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.15) both;
+}
+.wa-burbuja-cerrar {
+  position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: none; border-radius: 50%;
+  background: transparent; color: var(--texto-soft); font-size: 1.35rem; line-height: 1; cursor: pointer;
+}
+.wa-burbuja-cerrar:hover { background: rgba(58, 51, 49, 0.06); color: var(--negro-soft); }
+.wa-burbuja-cerrar:focus-visible, .wa-burbuja-boton:focus-visible { outline: 2px solid var(--rosa-deep); outline-offset: 2px; }
+.wa-burbuja-cabeza { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 28px; }
+.wa-burbuja-cabeza img { width: 36px; height: 36px; flex: none; border-radius: 50%; object-fit: contain; background: #fff; border: 1px solid var(--gris-suave); }
+.wa-burbuja-cabeza strong { display: block; font-size: 0.88rem; font-weight: 600; line-height: 1.3; }
+.wa-burbuja-cabeza span { display: block; font-size: 0.72rem; color: var(--texto-soft); }
+.wa-burbuja-globo { min-height: 44px; padding: 11px 14px; border-radius: 4px 14px 14px 14px; background: #F3EEEA; font-size: 0.9rem; line-height: 1.5; }
+.wa-escribiendo { display: inline-flex; gap: 5px; padding: 7px 0; }
+.wa-escribiendo i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-soft); animation: wa-punto 1s ease-in-out infinite; }
+.wa-escribiendo i:nth-child(2) { animation-delay: 0.15s; }
+.wa-escribiendo i:nth-child(3) { animation-delay: 0.3s; }
+.wa-burbuja-boton {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; padding: 12px 14px;
+  border-radius: 999px; background: #25D366; color: #fff; font-size: 0.9rem; font-weight: 600; text-decoration: none;
+  animation: wa-aparecer 0.3s ease both; transition: background 0.2s ease;
+}
+.wa-burbuja-boton:hover { background: #1EBE5A; color: #fff; }
+.wa-aviso {
+  position: absolute; top: -3px; right: -3px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: #E5484D; color: #fff; font: 700 0.75rem/22px 'Montserrat', sans-serif; text-align: center;
+  box-shadow: 0 0 0 3px var(--crema); animation: wa-aviso 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.4) both;
+}
+.whatsapp-float.con-burbuja .whatsapp-tooltip { display: none; }
+[data-theme="dark"] .wa-burbuja { background: #2E2B29; }
+[data-theme="dark"] .wa-burbuja-globo { background: #3A3431; }
+[data-theme="dark"] .wa-burbuja-cerrar:hover { background: rgba(238, 229, 225, 0.08); }
+@keyframes wa-entrar { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
+@keyframes wa-aparecer { from { opacity: 0; transform: translateY(4px); } }
+@keyframes wa-punto { 0%, 80%, 100% { opacity: 0.3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+@keyframes wa-aviso { from { transform: scale(0); } }
+@media (max-width: 768px) {
+  .wa-burbuja { right: 16px; bottom: 88px; width: min(290px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-burbuja, .wa-burbuja-boton, .wa-aviso, .wa-escribiendo i { animation: none; }
+}
+
 /* ============ ANIMACIONES ============ */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }

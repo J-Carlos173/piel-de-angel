@@ -14,7 +14,9 @@ export default function ClickTracker() {
       if (path.startsWith("/admin") || noContar()) return;
       const origen = a.classList.contains("whatsapp-float")
         ? "flotante"
-        : a.closest("footer")
+        : a.closest(".wa-burbuja")
+          ? "burbuja"
+          : a.closest("footer")
           ? "pie"
           : "contenido";
       fetch("/api/track/clic", {

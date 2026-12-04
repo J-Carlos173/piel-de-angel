@@ -58,6 +58,7 @@ function nombrePagina(path: string, productos: Record<string, string> = {}): str
 
 const BOTONES: Record<string, string> = {
   flotante: "botón verde flotante",
+  burbuja: "mensaje junto al botón verde",
   pie: "pie de página",
   contenido: "botón dentro de la página",
 };

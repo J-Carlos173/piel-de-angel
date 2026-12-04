@@ -138,6 +138,13 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   Si igual se cuela una visita de prueba: `POST /api/admin/visitas` (sesión del panel) con
   `{ path, fecha: "AAAA-MM-DD", restar }` resta esas visitas sin bajar de 0. **Nunca usar
   `/api/admin/reset-data`** para esto: borra todo el contador, las órdenes y las reseñas.
+  Cada clic se guarda con su botón (`origen`): `flotante`, `burbuja`, `pie` o `contenido`.
+- **Burbuja de WhatsApp** (`components/WhatsappFloat.tsx`, desde 2026-12-04): a los 7 s en la
+  página aparece "escribiendo…" y luego una pregunta según la página (en un servicio: precio y
+  horas de esta semana), con un globito rojo "1" sobre el botón verde. Sale una vez por página en
+  cada visita, no vuelve en la visita si la cierran con la ×, espera a que se responda el aviso de
+  cookies y no aparece en `/admin`. Sus clics se cuentan como `burbuja` (en el panel: "mensaje
+  junto al botón verde"). Las frases están en `mensajePara()`.
 
 ## Tablas de la base de datos
 
