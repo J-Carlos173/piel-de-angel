@@ -21,6 +21,8 @@ export default async function PaginasServiciosPage() {
       waTexto: actual.waTexto,
       faqCuanto: actual.faqCuanto ?? "",
       foto2: actual.foto2 ?? "",
+      fotoAntes: actual.fotoAntes ?? "",
+      fotoDespues: actual.fotoDespues ?? "",
     };
   });
 

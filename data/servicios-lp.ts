@@ -19,6 +19,13 @@ export type ServicioLP = {
   faqCuanto?: string;
   /** Segunda foto, dentro del cuerpo de la página. */
   foto2?: string;
+  /** Fotos reales de antes y después (las sube Tere en el panel). Si falta una, no se muestra la sección. */
+  fotoAntes?: string;
+  fotoDespues?: string;
+  /** Dato corto que flota sobre la foto de arriba (solo en código). */
+  destacado?: string;
+  /** Video corto de un resultado real (sin sonido, en bucle). Archivos en /public. */
+  video?: { src: string; poster: string; titulo: string; texto: string };
   /** Comparación "¿por qué este y no la alternativa típica?" (solo en código, no se edita en el panel). */
   porQue?: {
     titulo: string;
@@ -71,6 +78,14 @@ export const SERVICIOS_LP: ServicioLP[] = [
       },
     ],
     waTexto: "Hola, quiero reservar un lifting de pestañas a domicilio.",
+    destacado: "Dura entre 6 y 8 semanas",
+    // Del reel de Tere del 5-jun-2026 (instagram.com/pieldeangel.ls), recortado sin los textos de Instagram.
+    video: {
+      src: "/videos/lifting-resultado.mp4",
+      poster: "/images/lifting-resultado.jpg",
+      titulo: "Así se ve un lifting recién hecho",
+      texto: "Un resultado real de Piel de Ángel: las mismas pestañas de siempre, levantadas desde la raíz. Sin extensiones, sin pegamento y sin rizador.",
+    },
     porQue: {
       titulo: "¿Por qué lifting y no extensiones o pestañas postizas?",
       intro:

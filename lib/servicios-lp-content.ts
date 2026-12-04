@@ -13,6 +13,8 @@ export type ServicioLPOverride = {
   waTexto?: string;
   faqCuanto?: string;
   foto2?: string;
+  fotoAntes?: string;
+  fotoDespues?: string;
 };
 
 const KEY_CONTENIDO = "servicios_lp_contenido";
@@ -60,6 +62,8 @@ export function mergeServicioLP(base: ServicioLP, ov?: ServicioLPOverride): Serv
     waTexto: ov.waTexto?.trim() || base.waTexto,
     faqCuanto: ov.faqCuanto?.trim() || base.faqCuanto,
     foto2: ov.foto2?.trim() || base.foto2,
+    fotoAntes: ov.fotoAntes?.trim() || base.fotoAntes,
+    fotoDespues: ov.fotoDespues?.trim() || base.fotoDespues,
     queEs: {
       titulo: ov.queEsTitulo?.trim() || base.queEs.titulo,
       texto: ov.queEsTexto?.trim() || base.queEs.texto,

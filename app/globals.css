@@ -2929,8 +2929,37 @@ html[data-bg="bokeh"]:not([data-theme="dark"]) .hero::after {
 .lp-hero h1 em { display: block; color: var(--rosa-deep); font-style: italic; }
 .lp-lead { font-size: 1.05rem; line-height: 1.8; color: var(--texto); max-width: 520px; margin: 0 0 30px; }
 .lp-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-.lp-photo { border-radius: 28px; overflow: hidden; box-shadow: var(--sombra-card); aspect-ratio: 4 / 5; background: var(--rosa-soft); }
-.lp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Foto de arriba: un arco (la curva de una pestaña levantada) con capas detrás que dan profundidad. */
+.lp-escena { position: relative; width: min(100%, 440px); margin: 0 auto; isolation: isolate; }
+.lp-photo {
+  position: relative; z-index: 2; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 999px 999px 32px 32px; background: var(--rosa-soft);
+  box-shadow: 0 40px 80px -30px rgba(122, 74, 84, 0.45), 0 12px 30px -12px rgba(122, 74, 84, 0.25);
+}
+.lp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: lp-asentar 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.lp-capa { position: absolute; inset: 0; border-radius: 999px 999px 32px 32px; pointer-events: none; }
+.lp-capa-brillo {
+  inset: -14% -18%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(216, 167, 177, 0.55), rgba(216, 167, 177, 0));
+  filter: blur(20px); animation: lp-respirar 7s ease-in-out infinite alternate;
+}
+.lp-capa-arco { z-index: 1; background: var(--rosa-soft); transform: translate(22px, 22px); animation: lp-capa-entra 1.2s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both; }
+.lp-capa-linea { z-index: 3; border: 1px solid var(--rosa-deep); opacity: 0.55; transform: translate(-16px, -16px); animation: lp-linea-entra 1.2s cubic-bezier(0.2, 0.7, 0.1, 1) 0.3s both; }
+.lp-destacado {
+  position: absolute; z-index: 4; left: -18px; bottom: 34px;
+  display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 100px;
+  background: rgba(251, 250, 248, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7); box-shadow: 0 18px 40px -16px rgba(122, 74, 84, 0.45);
+  font-size: 0.85rem; font-weight: 500; color: #3A3331;
+  animation: lp-dato-entra 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) 0.9s both;
+}
+.lp-destacado i { color: var(--rosa-deep); }
+html[data-theme="dark"] .lp-capa-arco { background: #5a3d44; }
+@keyframes lp-asentar { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes lp-respirar { from { transform: scale(0.94); opacity: 0.8; } to { transform: scale(1.06); opacity: 1; } }
+@keyframes lp-capa-entra { from { transform: translate(0, 0); } to { transform: translate(22px, 22px); } }
+@keyframes lp-linea-entra { from { transform: translate(0, 0); opacity: 0; } to { transform: translate(-16px, -16px); opacity: 0.55; } }
+@keyframes lp-dato-entra { from { transform: translateY(14px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
 .lp-body { max-width: 760px; margin: 80px auto 0; }
 .lp-body h2 { font-size: 1.7rem; color: var(--negro-soft); margin: 48px 0 14px; }
 .lp-body p, .lp-body li { font-size: 1rem; line-height: 1.85; color: var(--texto); }
@@ -2952,11 +2981,91 @@ html[data-bg="bokeh"]:not([data-theme="dark"]) .hero::after {
 @media (max-width: 860px) {
   .lp { padding-top: 110px; }
   .lp-hero { grid-template-columns: 1fr; gap: 36px; }
-  .lp-photo { aspect-ratio: 4 / 3; }
+  .lp-escena { width: min(78%, 360px); margin-bottom: 12px; }
+  .lp-destacado { left: -8%; bottom: 22px; font-size: 0.8rem; padding: 10px 15px; }
   .lp-actions .btn-primary, .lp-actions .btn-secondary { width: 100%; justify-content: center; }
 }
 .lp-chip-link { text-decoration: none; transition: var(--transicion); }
 .lp-chip-link:hover { border-color: var(--rosa-deep); color: var(--rosa-deep); transform: translateY(-2px); }
+
+/* Resultado real: video de un lifting hecho por Tere y, si hay fotos, el antes y después. */
+.lp-resultado {
+  margin-top: 96px; padding: 88px 0;
+  background: color-mix(in srgb, var(--rosa-soft) 30%, var(--crema-pure));
+}
+.lp-resultado h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; color: var(--negro-soft); margin: 0 0 16px; }
+.lp-resultado p { font-size: 1.02rem; line-height: 1.85; color: var(--texto); margin: 0 0 28px; max-width: 46ch; }
+.lp-resultado-fila { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 72px; align-items: center; max-width: 980px; margin: 0 auto; }
+.lp-video-marco { position: relative; margin: 0; width: min(100%, 400px); justify-self: center; isolation: isolate; }
+.lp-video-marco .lp-capa-linea { transform: translate(16px, 16px); animation: none; }
+.lp-video {
+  position: relative; z-index: 2; display: block; width: 100%; height: auto; aspect-ratio: 720 / 880;
+  object-fit: cover; border-radius: 999px 999px 32px 32px; background: var(--rosa-soft);
+  box-shadow: 0 40px 80px -30px rgba(122, 74, 84, 0.45);
+}
+.lp-ad { max-width: 500px; margin: 88px auto 0; text-align: center; }
+.lp-ad p { margin-left: auto; margin-right: auto; }
+.lp-resultado-fila + .lp-ad { padding-top: 0; }
+
+/* Comparador antes / después */
+.ad {
+  position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 28px;
+  background: var(--rosa-soft); box-shadow: 0 40px 80px -30px rgba(122, 74, 84, 0.45);
+  cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.ad-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.ad-antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ad-linea { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #FBFAF8; box-shadow: 0 0 12px rgba(0, 0, 0, 0.25); pointer-events: none; }
+.ad-tirador {
+  position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  display: grid; place-items: center; background: #FBFAF8; color: #C68A95; font-size: 1.05rem;
+  box-shadow: 0 10px 30px -8px rgba(58, 51, 49, 0.45); transition: transform 0.2s ease;
+}
+.ad:active .ad-tirador { transform: scale(1.08); }
+.ad-etq {
+  position: absolute; top: 16px; padding: 7px 14px; border-radius: 100px; font-size: 0.8rem; font-weight: 500;
+  background: rgba(251, 250, 248, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #3A3331; pointer-events: none;
+}
+.ad-etq-antes { left: 16px; }
+.ad-etq-despues { right: 16px; }
+.ad-rango { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ad:has(.ad-rango:focus-visible) .ad-tirador { outline: 3px solid var(--rosa-deep); outline-offset: 3px; }
+
+/* "Es para ti si…": viñetas con check en vez de puntos */
+.lp-body ul.lp-parati { list-style: none; padding: 0; }
+.lp-parati li { position: relative; padding-left: 34px; margin-bottom: 10px; }
+.lp-parati li::before {
+  content: "\2713"; position: absolute; left: 0; top: 0.3em; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.75rem; line-height: 1; color: #fff; background: var(--rosa-deep);
+}
+/* Las respuestas con varias líneas (por ejemplo los cuidados) se ven con sus saltos de línea. */
+.lp-faq details p { white-space: pre-line; }
+
+@media (max-width: 860px) {
+  .lp-resultado { margin-top: 64px; padding: 64px 0; }
+  .lp-resultado-fila { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .lp-resultado p { margin-left: auto; margin-right: auto; }
+  .lp-video-marco { width: min(78%, 340px); }
+  .lp-ad { margin-top: 64px; }
+}
+
+/* Al bajar, cada capa se mueve a su propio ritmo (solo en navegadores que lo soportan). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-escena .lp-photo { animation: lp-par-foto linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+    .lp-escena .lp-capa-arco { animation: lp-par-arco linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+    .lp-escena .lp-capa-linea { animation: lp-par-linea linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+    .lp-escena .lp-destacado { animation: lp-dato-entra 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) 0.9s both, lp-par-dato linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 80vh; }
+  }
+}
+@keyframes lp-par-foto { to { transform: translateY(-36px); } }
+@keyframes lp-par-arco { from { transform: translate(22px, 22px); } to { transform: translate(22px, 70px); } }
+@keyframes lp-par-linea { from { transform: translate(-16px, -16px); } to { transform: translate(-16px, -80px); } }
+@keyframes lp-par-dato { to { translate: 0 -90px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-photo img, .lp-capa-brillo, .lp-capa-arco, .lp-capa-linea, .lp-destacado { animation: none !important; }
+}
 
 /* ===== PAGINA DE ENLACES (biografia de Instagram) ===== */
 .links-page { min-height: 100vh; background: linear-gradient(160deg, var(--crema-pure) 0%, var(--crema) 100%); display: flex; justify-content: center; padding: 48px 20px 60px; }
@@ -3030,7 +3139,7 @@ html[data-bg="bokeh"]:not([data-theme="dark"]) .hero::after {
 
 /* Páginas de servicio: invitación a WhatsApp y comparación "¿por qué este y no…?" */
 .lp-wa-nota { margin: 12px 0 0; font-size: 0.85rem; color: var(--texto); opacity: 0.8; }
-.lp-porque { margin-top: 48px; }
+.lp-porque { margin-top: 48px; padding: 0; }
 .lp-vs { margin: 24px 0 0; border: 1px solid var(--gris-suave); border-radius: 20px; overflow: hidden; background: var(--crema-pure); }
 .lp-vs-fila { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--gris-suave); font-size: 0.95rem; line-height: 1.6; color: var(--texto); }
 .lp-vs-cabecera { border-top: none; font-family: Montserrat, sans-serif; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--negro-soft); }

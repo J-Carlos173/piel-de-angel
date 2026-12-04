@@ -19,7 +19,11 @@ type PaginaServicio = {
   waTexto: string;
   faqCuanto: string;
   foto2: string;
+  fotoAntes: string;
+  fotoDespues: string;
 };
+
+type CampoFoto = "foto2" | "fotoAntes" | "fotoDespues";
 
 export default function PaginasClient({
   initialPaginas, initialZonas,
@@ -73,7 +77,7 @@ export default function PaginasClient({
   useEffect(() => {
     try {
       const raw = localStorage.getItem(claveBorrador(activo));
-      setBorrador(raw ? ({ foto2: "", ...JSON.parse(raw) } as PaginaServicio) : null);
+      setBorrador(raw ? ({ foto2: "", fotoAntes: "", fotoDespues: "", ...JSON.parse(raw) } as PaginaServicio) : null);
     } catch {
       setBorrador(null);
     }
@@ -137,7 +141,7 @@ export default function PaginasClient({
           lead: p.lead, metaDescription: p.metaDescription,
           queEsTitulo: p.queEsTitulo, queEsTexto: p.queEsTexto,
           sesion: p.sesion, paraTi: p.paraTi, faq: p.faq, waTexto: p.waTexto, faqCuanto: p.faqCuanto,
-          foto2: p.foto2,
+          foto2: p.foto2, fotoAntes: p.fotoAntes, fotoDespues: p.fotoDespues,
         },
       }),
     });
@@ -153,21 +157,51 @@ export default function PaginasClient({
     }
   }
 
-  const [subiendoFoto, setSubiendoFoto] = useState(false);
+  const [subiendoFoto, setSubiendoFoto] = useState<CampoFoto | null>(null);
 
-  async function subirFoto2(file: File) {
-    setSubiendoFoto(true);
+  async function subirFoto(campo: CampoFoto, file: File) {
+    setSubiendoFoto(campo);
     try {
       const fd = new FormData();
       fd.append("file", file);
       fd.append("folder", "servicios");
       const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
       if (!res.ok) throw new Error();
-      set("foto2", (await res.json()).url);
+      set(campo, (await res.json()).url);
     } catch {
       alert("No se pudo subir la foto. Intenta de nuevo.");
     }
-    setSubiendoFoto(false);
+    setSubiendoFoto(null);
+  }
+
+  // Botones de subir / cambiar / quitar una foto, con su vista previa.
+  function botonesFoto(campo: CampoFoto, alt: string, ancho = 220, alto = 150) {
+    const url = p[campo];
+    const subiendo = subiendoFoto === campo;
+    return (
+      <div>
+        {url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={url} alt={alt} style={{ display: "block", width: ancho, height: alto, objectFit: "cover", borderRadius: 12, marginBottom: 10, border: `1.5px solid ${border}` }} />
+        )}
+        <label style={{ ...btnStyle, cursor: subiendo ? "wait" : "pointer" }}>
+          <i className={`fa-solid ${subiendo ? "fa-spinner fa-spin" : "fa-image"}`} />
+          {subiendo ? "Subiendo…" : url ? "Cambiar foto" : "Subir foto"}
+          <input
+            type="file"
+            accept="image/*"
+            disabled={subiendo}
+            style={{ display: "none" }}
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) subirFoto(campo, f); e.target.value = ""; }}
+          />
+        </label>
+        {url && (
+          <button onClick={() => set(campo, "")} style={{ ...btnStyle, marginLeft: 8, color: "#b04a5a" }}>
+            <i className="fa-solid fa-trash" /> Quitar
+          </button>
+        )}
+      </div>
+    );
   }
 
   async function guardarZonas() {
@@ -295,27 +329,27 @@ export default function PaginasClient({
 
           <div style={{ marginBottom: 18 }}>
             <label style={labelStyle}>Segunda foto (aparece junto a “Cómo es la sesión”)</label>
-            {p.foto2 && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.foto2} alt="Segunda foto" style={{ display: "block", width: 220, height: 150, objectFit: "cover", borderRadius: 12, marginBottom: 10, border: `1.5px solid ${border}` }} />
-            )}
-            <label style={{ ...btnStyle, cursor: subiendoFoto ? "wait" : "pointer" }}>
-              <i className={`fa-solid ${subiendoFoto ? "fa-spinner fa-spin" : "fa-image"}`} />
-              {subiendoFoto ? "Subiendo…" : p.foto2 ? "Cambiar foto" : "Subir foto"}
-              <input
-                type="file"
-                accept="image/*"
-                disabled={subiendoFoto}
-                style={{ display: "none" }}
-                onChange={(e) => { const f = e.target.files?.[0]; if (f) subirFoto2(f); e.target.value = ""; }}
-              />
-            </label>
-            {p.foto2 && (
-              <button onClick={() => set("foto2", "")} style={{ ...btnStyle, marginLeft: 8, color: "#b04a5a" }}>
-                <i className="fa-solid fa-trash" /> Quitar
-              </button>
-            )}
+            {botonesFoto("foto2", "Segunda foto")}
             <p style={{ margin: "6px 0 0", fontSize: 10, color: textMuted, ...MONO }}>La foto principal de arriba se cambia en Gestión de Servicios.</p>
+          </div>
+
+          <div style={{ marginBottom: 18 }}>
+            <label style={labelStyle}>Antes y después</label>
+            <p style={{ margin: "0 0 12px", fontSize: 12, color: textMuted, ...MONO }}>
+              Sube dos fotos de la misma clienta: una antes y otra después del tratamiento. En la página se comparan deslizando el dedo.
+              Para que se vea bien, que sean del mismo ojo o lado de la cara, con la misma luz y la misma distancia. Pídele permiso a tu clienta antes de publicarlas.
+              Si falta una de las dos, esta parte no aparece en la página.
+            </p>
+            <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+              <div>
+                <p style={{ margin: "0 0 8px", fontSize: 12, color: textMain, ...MONO }}>Antes</p>
+                {botonesFoto("fotoAntes", "Foto de antes", 160, 200)}
+              </div>
+              <div>
+                <p style={{ margin: "0 0 8px", fontSize: 12, color: textMain, ...MONO }}>Después</p>
+                {botonesFoto("fotoDespues", "Foto de después", 160, 200)}
+              </div>
+            </div>
           </div>
 
           <div style={{ marginBottom: 18 }}>

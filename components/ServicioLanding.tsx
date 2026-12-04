@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import WhatsappFloat from "@/components/WhatsappFloat";
 import CartDrawer from "@/components/CartDrawer";
 import Toast from "@/components/Toast";
+import VideoResultado from "@/components/lp/VideoResultado";
+import AntesDespues from "@/components/lp/AntesDespues";
 import { getAllServicios } from "@/lib/services-db";
 import { COMUNAS, SERVICIOS_LP, type ServicioLP } from "@/data/servicios-lp";
 import { AGENDA_WEB_VISIBLE, PRECIOS_SERVICIOS_VISIBLES, FAQ_CUANTO_WHATSAPP, waLink } from "@/lib/reservas";
@@ -12,6 +14,7 @@ const SITE = "https://www.pieldeangel.cl";
 export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: ServicioLP; zonas?: string[] }) {
   const url = `${SITE}/${s.slug}`;
   const wa = waLink(s.waTexto);
+  const hayAntesDespues = Boolean(s.fotoAntes && s.fotoDespues);
 
   const faq = [
     ...s.faq,
@@ -121,13 +124,59 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
               )}
             </div>
             {foto && (
-              <div className="lp-photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={foto} alt={`${s.nombre} a domicilio — Piel de Ángel`} />
+              // La foto va en un arco con dos capas detrás que se mueven a distinto ritmo al bajar: da profundidad.
+              <div className="lp-escena">
+                <span className="lp-capa lp-capa-brillo" aria-hidden="true" />
+                <span className="lp-capa lp-capa-arco" aria-hidden="true" />
+                <span className="lp-capa lp-capa-linea" aria-hidden="true" />
+                <div className="lp-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={foto} alt={`${s.nombre} a domicilio — Piel de Ángel`} fetchPriority="high" />
+                </div>
+                {s.destacado && (
+                  <span className="lp-destacado">
+                    <i className="fa-regular fa-clock" aria-hidden="true" /> {s.destacado}
+                  </span>
+                )}
               </div>
             )}
           </div>
+        </div>
 
+        {(s.video || hayAntesDespues) && (
+          <section className="lp-resultado">
+            <div className="container">
+              {s.video && (
+                <div className="lp-resultado-fila">
+                  <figure className="lp-video-marco">
+                    <span className="lp-capa lp-capa-linea" aria-hidden="true" />
+                    <VideoResultado
+                      src={s.video.src}
+                      poster={s.video.poster}
+                      etiqueta={`Video: resultado real de un ${s.nombre.toLowerCase()} de Piel de Ángel`}
+                    />
+                  </figure>
+                  <div className="lp-resultado-texto">
+                    <h2>{s.video.titulo}</h2>
+                    <p>{s.video.texto}</p>
+                    <a href={wa} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                      <i className="fa-brands fa-whatsapp" /> Consulta precio y horarios
+                    </a>
+                  </div>
+                </div>
+              )}
+              {hayAntesDespues && (
+                <div className="lp-ad">
+                  <h2>Antes y después</h2>
+                  <p>Desliza la línea para comparar.</p>
+                  <AntesDespues antes={s.fotoAntes!} despues={s.fotoDespues!} nombre={s.nombre} />
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        <div className="container">
           <div className="lp-body">
             <h2>{s.queEs.titulo}</h2>
             <p>{s.queEs.texto}</p>
@@ -143,7 +192,7 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
             )}
 
             <h2>Es para ti si…</h2>
-            <ul>
+            <ul className="lp-parati">
               {s.paraTi.map((t) => (
                 <li key={t}>{t}</li>
               ))}

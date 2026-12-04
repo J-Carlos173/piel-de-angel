@@ -14,6 +14,8 @@ export const dynamic = "force-dynamic";
 
 const noAutorizado = () => NextResponse.json({ error: "No autorizado" }, { status: 401 });
 const SLUGS_VALIDOS = new Set(SERVICIOS_LP.map((s) => s.slug));
+/** Las fotos solo se aceptan como enlace https (las que entrega /api/admin/upload). */
+const soloUrl = (v: unknown) => (typeof v === "string" && /^https:\/\//.test(v.trim()) ? v.trim() : undefined);
 
 export async function GET(req: NextRequest) {
   if (!isAdminAuthorized(req)) return noAutorizado();
@@ -58,7 +60,9 @@ export async function POST(req: NextRequest) {
         : undefined,
       waTexto: value.waTexto?.trim() || undefined,
       faqCuanto: value.faqCuanto?.trim() || undefined,
-      foto2: typeof value.foto2 === "string" && /^https:\/\//.test(value.foto2.trim()) ? value.foto2.trim() : undefined,
+      foto2: soloUrl(value.foto2),
+      fotoAntes: soloUrl(value.fotoAntes),
+      fotoDespues: soloUrl(value.fotoDespues),
     };
 
     await saveServicioLPOverride(slug, limpio);
