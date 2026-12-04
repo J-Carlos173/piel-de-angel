@@ -2988,24 +2988,15 @@ html[data-theme="dark"] .lp-capa-arco { background: #5a3d44; }
 .lp-chip-link { text-decoration: none; transition: var(--transicion); }
 .lp-chip-link:hover { border-color: var(--rosa-deep); color: var(--rosa-deep); transform: translateY(-2px); }
 
-/* Resultado real: video de un lifting hecho por Tere y, si hay fotos, el antes y después. */
+/* Antes y después (solo aparece si Tere subió las dos fotos). */
 .lp-resultado {
   margin-top: 96px; padding: 88px 0;
   background: color-mix(in srgb, var(--rosa-soft) 30%, var(--crema-pure));
 }
 .lp-resultado h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; color: var(--negro-soft); margin: 0 0 16px; }
 .lp-resultado p { font-size: 1.02rem; line-height: 1.85; color: var(--texto); margin: 0 0 28px; max-width: 46ch; }
-.lp-resultado-fila { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 72px; align-items: center; max-width: 980px; margin: 0 auto; }
-.lp-video-marco { position: relative; margin: 0; width: min(100%, 400px); justify-self: center; isolation: isolate; }
-.lp-video-marco .lp-capa-linea { transform: translate(16px, 16px); animation: none; }
-.lp-video {
-  position: relative; z-index: 2; display: block; width: 100%; height: auto; aspect-ratio: 720 / 880;
-  object-fit: cover; border-radius: 999px 999px 32px 32px; background: var(--rosa-soft);
-  box-shadow: 0 40px 80px -30px rgba(122, 74, 84, 0.45);
-}
-.lp-ad { max-width: 500px; margin: 88px auto 0; text-align: center; }
+.lp-ad { max-width: 500px; margin: 0 auto; text-align: center; }
 .lp-ad p { margin-left: auto; margin-right: auto; }
-.lp-resultado-fila + .lp-ad { padding-top: 0; }
 
 /* Comparador antes / después */
 .ad {
@@ -3043,10 +3034,6 @@ html[data-theme="dark"] .lp-capa-arco { background: #5a3d44; }
 
 @media (max-width: 860px) {
   .lp-resultado { margin-top: 64px; padding: 64px 0; }
-  .lp-resultado-fila { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-  .lp-resultado p { margin-left: auto; margin-right: auto; }
-  .lp-video-marco { width: min(78%, 340px); }
-  .lp-ad { margin-top: 64px; }
 }
 
 /* Al bajar, cada capa se mueve a su propio ritmo (solo en navegadores que lo soportan). */

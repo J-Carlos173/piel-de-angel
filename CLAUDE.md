@@ -100,9 +100,7 @@ llama a `/api/products`, que es nuestra propia ruta contra Neon.
   página es editable y se guarda como *override* en `settings.servicios_lp_contenido`
   (`lib/servicios-lp-content.ts`), sin perder el original si se borra el override.
   Desde 2026-12-03 la página lleva la foto en un arco con capas que se mueven al bajar
-  (`.lp-escena`, CSS puro), un video corto de resultado real (`video` en `data/servicios-lp.ts`,
-  archivos en `public/videos` y `public/images`, sacado del reel de Tere del 5-jun-2026) y un
-  comparador "Antes y después" (`components/lp/AntesDespues.tsx`) que solo aparece si Tere sube
+  (`.lp-escena`, CSS puro) y un comparador "Antes y después" (`components/lp/AntesDespues.tsx`) que solo aparece si Tere sube
   las dos fotos en `/admin/servicios/paginas` (`fotoAntes`/`fotoDespues` en el override). Nunca
   rellenar el antes/después con fotos inventadas o de otra persona: tienen que ser de una clienta
   real de Tere.

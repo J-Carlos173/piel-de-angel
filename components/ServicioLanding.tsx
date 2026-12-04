@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import WhatsappFloat from "@/components/WhatsappFloat";
 import CartDrawer from "@/components/CartDrawer";
 import Toast from "@/components/Toast";
-import VideoResultado from "@/components/lp/VideoResultado";
 import AntesDespues from "@/components/lp/AntesDespues";
 import { getAllServicios } from "@/lib/services-db";
 import { COMUNAS, SERVICIOS_LP, type ServicioLP } from "@/data/servicios-lp";
@@ -143,35 +142,14 @@ export default async function ServicioLanding({ s, zonas = COMUNAS }: { s: Servi
           </div>
         </div>
 
-        {(s.video || hayAntesDespues) && (
+        {hayAntesDespues && (
           <section className="lp-resultado">
             <div className="container">
-              {s.video && (
-                <div className="lp-resultado-fila">
-                  <figure className="lp-video-marco">
-                    <span className="lp-capa lp-capa-linea" aria-hidden="true" />
-                    <VideoResultado
-                      src={s.video.src}
-                      poster={s.video.poster}
-                      etiqueta={`Video: resultado real de un ${s.nombre.toLowerCase()} de Piel de Ángel`}
-                    />
-                  </figure>
-                  <div className="lp-resultado-texto">
-                    <h2>{s.video.titulo}</h2>
-                    <p>{s.video.texto}</p>
-                    <a href={wa} className="btn-primary" target="_blank" rel="noopener noreferrer">
-                      <i className="fa-brands fa-whatsapp" /> Consulta precio y horarios
-                    </a>
-                  </div>
-                </div>
-              )}
-              {hayAntesDespues && (
-                <div className="lp-ad">
-                  <h2>Antes y después</h2>
-                  <p>Desliza la línea para comparar.</p>
-                  <AntesDespues antes={s.fotoAntes!} despues={s.fotoDespues!} nombre={s.nombre} />
-                </div>
-              )}
+              <div className="lp-ad">
+                <h2>Antes y después</h2>
+                <p>Desliza la línea para comparar.</p>
+                <AntesDespues antes={s.fotoAntes!} despues={s.fotoDespues!} nombre={s.nombre} />
+              </div>
             </div>
           </section>
         )}
